@@ -84,6 +84,31 @@ TEST(Installer, languageOption)
     EXPECT_FALSE(optionsFromMap(map));
 }
 
+TEST(Installer, encryptionOption)
+{
+    Options options {"/dev/sda", "Reion Wong", "reion", "secret", "reion-pc", "Asia/Singapore"};
+    EXPECT_FALSE(toMap(options).contains("encryptionPassword"));
+    EXPECT_FALSE(toMap(options).contains("keyboardLayout"));
+    options.encryptionPassword = "correct horse";
+    options.keyboardLayout = "de-neo";
+    cutefish::base::dbus::VariantMap map = toMap(options);
+    EXPECT_EQ(optionsFromMap(map)->encryptionPassword, "correct horse");
+    EXPECT_EQ(optionsFromMap(map)->keyboardLayout, "de-neo");
+    map["encryptionPassword"] = cutefish::base::dbus::Variant(true);
+    EXPECT_FALSE(optionsFromMap(map));
+
+    EXPECT_TRUE(isValidEncryptionPassword("correct horse ~!"));
+    EXPECT_FALSE(isValidEncryptionPassword("1234567"));
+    EXPECT_FALSE(isValidEncryptionPassword(std::string(129, 'a')));
+    EXPECT_FALSE(isValidEncryptionPassword("pässwörter"));
+    EXPECT_FALSE(isValidEncryptionPassword("12345678\n"));
+
+    EXPECT_TRUE(isValidKeyboardLayout("us"));
+    EXPECT_TRUE(isValidKeyboardLayout("us-altgr-intl"));
+    EXPECT_FALSE(isValidKeyboardLayout("us\"\nX=$(id)"));
+    EXPECT_FALSE(isValidKeyboardLayout(""));
+}
+
 TEST(Installer, pictureOption)
 {
     Options options {"/dev/sda", "Reion Wong", "reion", "secret", "reion-pc", "Asia/Singapore"};

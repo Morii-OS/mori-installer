@@ -5,7 +5,6 @@
 
 #include "disks.h"
 #include "layout.h"
-#include "plan.h"
 
 #include "base/file.h"
 #include "base/strings.h"
@@ -41,6 +40,10 @@ static const char* const kEnvironment[] = {
         "DEBIAN_FRONTEND=noninteractive",
         nullptr,
 };
+
+// The encrypted root's name in /dev/mapper, here and in the installed system,
+// whose initramfs hook matches the open device with its crypttab line by it.
+static constexpr const char* kEncryptedName = "cutefish-root";
 
 // The pictures a new account gets one of, installed with the wallpapers.
 static constexpr const char* kPresetPictures = "/usr/share/cutefish/avatars";
@@ -95,14 +98,17 @@ std::string InstallJob::run()
 
     m_uefi = fs::exists("/sys/firmware/efi");
     const bool installed = install();
+    // Cleaning up can fail too, and is not what went wrong.
+    const std::string failure = m_error;
     unmountAll();
+    closeEncrypted();
     if (installed) {
         log("Installed.\n");
         progress(installer::kStageFinish, 1);
         return {};
     }
-    log("Failed: " + m_error + '\n');
-    return m_error;
+    log("Failed: " + failure + '\n');
+    return failure;
 }
 
 bool InstallJob::install()
@@ -140,7 +146,18 @@ bool InstallJob::install()
 // or swaps to.
 bool InstallJob::releaseDisk()
 {
-    const auto onDisk = [this](const std::string& device) { return isOnDisk(device, m_options.disk); };
+    exec({"udevadm", "settle", "--timeout=10"});
+    std::string devices;
+    if (!exec({"lsblk", "--raw", "--noheadings", "--output", "KNAME,TYPE,NAME", m_options.disk}, {}, {}, &devices))
+        return false;
+    const std::vector<plan::MappedDevice> mapped = plan::mappedDevices(devices);
+    const auto onDisk = [this, &mapped](const std::string& device) {
+        std::error_code error;
+        const std::string path = device.starts_with("/dev/") ? fs::canonical(device, error).string() : std::string();
+        return isOnDisk(device, m_options.disk)
+                || std::any_of(mapped.begin(), mapped.end(),
+                               [&path](const plan::MappedDevice& entry) { return entry.path == path; });
+    };
 
     if (const std::optional<std::string> swaps = file::read("/proc/swaps")) {
         for (const std::string& line : strings::split(*swaps, '\n')) {
@@ -165,7 +182,37 @@ bool InstallJob::releaseDisk()
         if (!exec({"umount", mountPoint}))
             return false;
     }
+    return std::all_of(mapped.begin(), mapped.end(),
+                       [this](const plan::MappedDevice& device) { return closeMappedDevice(device); });
+}
+
+bool InstallJob::closeMappedDevice(const plan::MappedDevice& device)
+{
+    if (device.encrypted)
+        return exec({"cryptsetup", "close", device.name});
+    return exec({"dmsetup", "remove", "--retry", device.name});
+}
+
+bool InstallJob::encrypt(Target& target)
+{
+    // Read to its end, so that the password is not followed by a newline.
+    if (!exec({"cryptsetup", "luksFormat", "--batch-mode", "--type", "luks2", "--key-file", "-", target.device},
+              m_options.encryptionPassword)
+        || !exec({"cryptsetup", "open", "--type", "luks2", "--allow-discards", "--key-file", "-", target.device,
+                  kEncryptedName},
+                 m_options.encryptionPassword))
+        return false;
+    m_encryptedDevice = target.device;
+    target.device = std::string("/dev/mapper/") + kEncryptedName;
     return true;
+}
+
+void InstallJob::closeEncrypted()
+{
+    if (m_encryptedDevice.empty())
+        return;
+    exec({"cryptsetup", "close", kEncryptedName});
+    m_encryptedDevice.clear();
 }
 
 bool InstallJob::partition()
@@ -220,7 +267,7 @@ bool InstallJob::partition()
         m_targets.push_back({device, partition.mountPoint, partition.fsType, partition.format});
     }
 
-    for (const Target& target : m_targets) {
+    for (Target& target : m_targets) {
         // udev may still be making the nodes of a disk it was not watching.
         for (int attempt = 0; attempt < 50 && !fs::exists(target.device); ++attempt)
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
@@ -228,6 +275,8 @@ bool InstallJob::partition()
             return fail("The partition " + target.device + " did not appear.");
         if (!target.format)
             continue;
+        if (target.mountPoint == "/" && !m_options.encryptionPassword.empty() && !encrypt(target))
+            return false;
         const std::string label = target.mountPoint == "/" ? "Cutefish" : target.mountPoint == "/boot/efi" ? "EFI" : "";
         std::vector<std::string> command = mkfsCommand(target.fsType, label);
         command.push_back(target.device);
@@ -286,6 +335,13 @@ bool InstallJob::configure()
         || !writeFile(inTarget("/etc/hostname"), m_options.hostName + '\n')
         || !writeFile(inTarget("/etc/hosts"), plan::hosts(m_options.hostName)))
         return false;
+    if (!m_encryptedDevice.empty()) {
+        const std::string uuid = uuidOf(m_encryptedDevice);
+        if (uuid.empty())
+            return fail("The encrypted partition " + m_encryptedDevice + " has no UUID.");
+        if (!writeFile(inTarget("/etc/crypttab"), plan::crypttab(kEncryptedName, uuid)))
+            return false;
+    }
 
     std::error_code error;
     fs::remove(inTarget("/etc/localtime"), error);
@@ -299,6 +355,12 @@ bool InstallJob::configure()
         if (fs::exists(path))
             fs::copy_file(path, inTarget(path), fs::copy_options::overwrite_existing, error);
     }
+    // The password for the disk is asked for with this one, the one it was
+    // typed with.
+    const std::string keyboard = inTarget("/etc/default/keyboard");
+    if (!m_options.keyboardLayout.empty()
+        && !writeFile(keyboard, plan::defaultKeyboard(file::read(keyboard).value_or(""), m_options.keyboardLayout)))
+        return false;
     if (!m_options.language.empty() && !writeLanguage(m_paths.target, m_options.language))
         return fail("Cannot set the language to " + m_options.language + '.');
     if (fs::exists(inTarget("/usr/sbin/locale-gen")) && !chroot({"locale-gen"}))

@@ -20,6 +20,7 @@ class LanguagePage;
 class WelcomePage;
 class DiskPage;
 class PartitionPage;
+class EncryptionPage;
 class AccountPage;
 class TimeZonePage;
 class SummaryPage;
@@ -36,6 +37,7 @@ public:
         Welcome,
         Disk,
         Partition,
+        Encryption,
         Account,
         TimeZone,
         Summary,
@@ -56,6 +58,7 @@ public:
     LanguagePage* languagePage() const { return m_language; }
     DiskPage* diskPage() const { return m_disk; }
     PartitionPage* partitionPage() const { return m_partition; }
+    EncryptionPage* encryptionPage() const { return m_encryption; }
     AccountPage* accountPage() const { return m_account; }
     TimeZonePage* timeZonePage() const { return m_timeZone; }
     SummaryPage* summaryPage() const { return m_summary; }
@@ -80,6 +83,7 @@ private:
     void fillSummary();
     void loadDisks();
     void loadLayout();
+    void recordPasswordLayout();
     void install();
     void finished(bool success, const std::string& error);
     void restart();
@@ -91,6 +95,7 @@ private:
     WelcomePage* m_welcome = nullptr;
     DiskPage* m_disk = nullptr;
     PartitionPage* m_partition = nullptr;
+    EncryptionPage* m_encryption = nullptr;
     AccountPage* m_account = nullptr;
     TimeZonePage* m_timeZone = nullptr;
     SummaryPage* m_summary = nullptr;
@@ -99,6 +104,9 @@ private:
     Step m_step = Step::Language;
     // The partitions are chosen by hand instead of erasing the disk.
     bool m_manual = false;
+    // The keyboard layout the disk password was typed with, and that password.
+    std::string m_passwordLayout;
+    std::string m_layoutPassword;
     std::unique_ptr<cutefish::ui::Animation> m_transition;
     Page* m_leaving = nullptr;
     bool m_succeeded = false;

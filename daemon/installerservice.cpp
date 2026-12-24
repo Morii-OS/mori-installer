@@ -194,9 +194,14 @@ std::string InstallerService::checkOptions(const installer::Options& options, in
     std::optional<installer::DiskLayout> layout = readLayout(options.disk);
     if (!layout)
         return "The disk cannot be read: " + options.disk;
+    const bool encrypted = !options.encryptionPassword.empty();
+    if (encrypted && !erase)
+        return "Only an erased disk can be encrypted";
+    if (encrypted && !installer::isValidEncryptionPassword(options.encryptionPassword))
+        return "Not a password that can encrypt the disk";
     const bool uefi = std::filesystem::exists("/sys/firmware/efi");
     std::optional<installer::PartitionPlan> plan = erase
-            ? installer::PartitionPlan::eraseDisk(std::move(*layout), uefi)
+            ? installer::PartitionPlan::eraseDisk(std::move(*layout), uefi, encrypted)
             : installer::PartitionPlan::fromMap(options.partitioning, std::move(*layout));
     if (!plan)
         return "The partitions on the disk changed; look at them again";
@@ -218,6 +223,8 @@ std::string InstallerService::checkOptions(const installer::Options& options, in
         return "Not a locale the system can use: " + options.language;
     if (!options.picture.empty() && !installer::isValidPictureName(options.picture))
         return "Not an account picture: " + options.picture;
+    if (!options.keyboardLayout.empty() && !installer::isValidKeyboardLayout(options.keyboardLayout))
+        return "Not a keyboard layout: " + options.keyboardLayout;
     return {};
 }
 

@@ -43,14 +43,6 @@ static constexpr double kTilePadding = 20;
 static constexpr double kTileTextInset = 16;
 static constexpr double kTileIconGap = 10;
 static constexpr double kTileTextGap = 3;
-static constexpr double kFieldHeight = 36;
-static constexpr double kFormRowHeight = 44;
-static constexpr double kFormCaptionGap = 24;
-// The line between the two password fields: to the fields beside it, and
-// to the row's edges.
-static constexpr double kFormDividerGap = 12;
-static constexpr double kFormDividerInset = 12;
-static constexpr double kMessageGap = 10;
 static constexpr double kPickerInset = 14;
 static constexpr double kPickerPicture = 44;
 static constexpr double kPickerSpacing = 12;
@@ -480,33 +472,6 @@ void DiskPage::layoutContent()
     m_message->setGeometry({0, rounding::centeredStart(bounds.height, messageHeight), bounds.width, messageHeight});
 }
 
-// The card of the account's fields, with a line between the two that share
-// its last row.
-class AccountPage::Form : public Card
-{
-public:
-    void setDivider(double x, double y, double height)
-    {
-        m_x = x;
-        m_y = y;
-        m_height = height;
-        requestPaint();
-    }
-
-protected:
-    void paint(Painter& painter) override
-    {
-        Card::paint(painter);
-        if (m_height > 0)
-            painter.drawVerticalLine(m_x, m_y, m_height, color(ColorId::Separator));
-    }
-
-private:
-    double m_x = 0;
-    double m_y = 0;
-    double m_height = 0;
-};
-
 // The pictures to choose the account's from, in rows.
 class AccountPage::PictureGrid : public View
 {
@@ -583,13 +548,13 @@ AccountPage::AccountPage()
     setTitle(tr("Create Your Account"));
     setSubtitle(tr("This account can change settings and install software."));
 
-    m_card = content()->addChild<Form>();
+    m_card = content()->addChild<FormCard>();
     m_card->setRowSeparators(kFormRowHeight);
     m_fullName = addField(tr("Full name"));
     m_userName = addField(tr("User name"));
     m_hostName = addField(tr("Computer name"));
     m_password = addField(tr("Password"));
-    m_confirm = addTextField();
+    m_confirm = m_card->addTextField();
     // TRANSLATORS: In the empty field where the password is typed a second time.
     m_confirm->setPlaceholder(tr("Verify"));
     m_password.field->setEchoMode(TextField::EchoMode::Password);
@@ -636,18 +601,7 @@ AccountPage::Field AccountPage::addField(const std::string& caption)
 {
     Field field;
     field.caption = addLabel(m_card, caption, 14);
-    field.field = addTextField();
-    return field;
-}
-
-TextField* AccountPage::addTextField()
-{
-    TextField* field = m_card->addChild<TextField>();
-    field->setFrameVisible(false);
-    field->setTextMargins(0, 0);
-    field->setFontSize(14);
-    // TRANSLATORS: In an empty field that must be filled in.
-    field->setPlaceholder(tr("Required"));
+    field.field = m_card->addTextField();
     return field;
 }
 
@@ -751,13 +705,8 @@ void AccountPage::layoutContent()
     }
     // The password and its second typing share the last row.
     const double row = y - kFormRowHeight;
-    const double middle = std::round((fieldLeft + fieldRight) / 2);
     const double fieldTop = row + rounding::centeredStart(kFormRowHeight, kFieldHeight);
-    m_password.field->setGeometry({fieldLeft, fieldTop, std::max(0.0, middle - kFormDividerGap - fieldLeft),
-                                   kFieldHeight});
-    m_confirm->setGeometry({middle + kFormDividerGap, fieldTop, std::max(0.0, fieldRight - middle - kFormDividerGap),
-                            kFieldHeight});
-    m_card->setDivider(middle, row + kFormDividerInset, kFormRowHeight - 2 * kFormDividerInset);
+    m_card->setPairGeometry(m_password.field, m_confirm, {fieldLeft, fieldTop, fieldRight - fieldLeft, kFieldHeight});
 
     m_message->setColor(accent::red);
     m_message->setGeometry({0, top + y + kMessageGap, width, m_message->heightForWidth(width)});
@@ -897,8 +846,13 @@ void SummaryPage::setSummary(const installer::Options& options, const DiskInfo& 
     const std::string name = diskName(disk);
     m_disk->setPicture(std::make_unique<ThemeIcon>(diskIcon(disk), SummaryItem::kPictureSize));
     // TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
-    m_disk->setText(name, plan ? format(tr("Partitioned manually, {disk}"), {{"disk", formatSize(disk.size)}})
-                               : formatSize(disk.size));
+    std::string detail = formatSize(disk.size);
+    if (plan)
+        detail = format(tr("Partitioned manually, {disk}"), {{"disk", detail}});
+    else if (!options.encryptionPassword.empty())
+        // TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
+        detail = format(tr("Encrypted, {disk}"), {{"disk", detail}});
+    m_disk->setText(name, std::move(detail));
     if (options.picture.empty())
         m_account->setPicture(std::make_unique<ThemeIcon>("preferences-desktop-user", SummaryItem::kPictureSize));
     else

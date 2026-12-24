@@ -3,10 +3,12 @@
 
 #include "components.h"
 
+#include "base/i18n.h"
 #include "ui/cell_layout.h"
 #include "ui/color_provider.h"
 #include "ui/icon.h"
 #include "ui/painter.h"
+#include "ui/text_field.h"
 #include "ui/theme.h"
 
 #include <algorithm>
@@ -15,6 +17,7 @@
 #include <filesystem>
 
 using namespace cutefish::ui;
+using cutefish::i18n::tr;
 
 // From the top of the window to a page's icon.
 static constexpr double kTopMargin = kWindowMargin;
@@ -29,6 +32,9 @@ static constexpr double kCheckSize = 16;
 static constexpr double kCheckGap = 12;
 // The check mark's drawing ends this far inside its box.
 static constexpr double kCheckOverhang = 2;
+// The line between two fields of a row, off them and off the row's edges.
+static constexpr double kFormDividerGap = 12;
+static constexpr double kFormDividerInset = 12;
 static constexpr double kCalloutPadding = 16;
 static constexpr double kCalloutVertical = 12;
 static constexpr double kCalloutSign = 16;
@@ -121,6 +127,36 @@ void Card::paint(Painter& painter)
     for (double y = m_rowHeight; y + 1 < bounds.height; y += m_rowHeight)
         painter.drawHorizontalLine(kCardPadding, y - 1 / painter.scale(), bounds.width - 2 * kCardPadding,
                                    color(ColorId::Separator));
+}
+
+TextField* FormCard::addTextField()
+{
+    TextField* field = addChild<TextField>();
+    field->setFrameVisible(false);
+    field->setTextMargins(0, 0);
+    field->setFontSize(14);
+    // TRANSLATORS: In an empty field that must be filled in.
+    field->setPlaceholder(tr("Required"));
+    return field;
+}
+
+void FormCard::setPairGeometry(TextField* first, TextField* second, const RectF& space, bool visible)
+{
+    const double right = std::max(space.x, space.x + space.width);
+    const double middle = std::round((space.x + right) / 2);
+    first->setGeometry({space.x, space.y, std::max(0.0, middle - kFormDividerGap - space.x), space.height});
+    second->setGeometry({middle + kFormDividerGap, space.y, std::max(0.0, right - middle - kFormDividerGap),
+                         space.height});
+    const double row = space.y - rounding::centeredStart(kFormRowHeight, space.height);
+    m_divider = visible ? RectF {middle, row + kFormDividerInset, 0, kFormRowHeight - 2 * kFormDividerInset} : RectF {};
+    requestPaint();
+}
+
+void FormCard::paint(Painter& painter)
+{
+    Card::paint(painter);
+    if (m_divider.height > 0)
+        painter.drawVerticalLine(m_divider.x, m_divider.y, m_divider.height, color(ColorId::Separator));
 }
 
 ChoiceRow::ChoiceRow()

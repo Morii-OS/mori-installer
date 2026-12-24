@@ -5,6 +5,7 @@
 
 #include "common/installer.h"
 #include "common/partitioning.h"
+#include "plan.h"
 
 #include <cstdio>
 #include <functional>
@@ -49,9 +50,22 @@ public:
     static bool writeLanguage(const std::string& root, const std::string& locale);
 
 private:
+    // A partition the system mounts or swaps to.
+    struct Target
+    {
+        std::string device;
+        std::string mountPoint;
+        std::string fsType;
+        bool format = false;
+    };
+
     bool install();
     bool releaseDisk();
+    bool closeMappedDevice(const plan::MappedDevice& device);
     bool partition();
+    // Makes the target's partition a LUKS volume and the target the device
+    // it opens as.
+    bool encrypt(Target& target);
     bool mountChrootFileSystems();
     bool configure();
     bool createUser();
@@ -61,6 +75,7 @@ private:
     bool installPackagesFromMedium(const std::vector<std::string>& packages);
     void copyLog();
     void unmountAll();
+    void closeEncrypted();
 
     // The program with its arguments, its input on stdin; every line it
     // writes to stdout or stderr is logged and passed to `line`.
@@ -77,15 +92,6 @@ private:
     bool fail(std::string message);
     void log(std::string_view text);
 
-    // A partition the system mounts or swaps to.
-    struct Target
-    {
-        std::string device;
-        std::string mountPoint;
-        std::string fsType;
-        bool format = false;
-    };
-
     Paths m_paths;
     installer::Options m_options;
     installer::PartitionPlan m_plan;
@@ -94,6 +100,8 @@ private:
     bool m_freshEsp = false;
     std::vector<Target> m_targets;
     std::vector<std::string> m_mounts;
+    // The partition holding the encrypted root, while it is open.
+    std::string m_encryptedDevice;
     std::string m_error;
     std::FILE* m_log = nullptr;
 };

@@ -3,6 +3,7 @@
 
 #include "backend.h"
 #include "components.h"
+#include "encryptionpage.h"
 #include "installerwindow.h"
 #include "pages.h"
 
@@ -82,6 +83,33 @@ TEST(InstallerWindow, languages)
     EXPECT_EQ(window.timeZonePage()->selectedZone() ? window.timeZonePage()->selectedZone()->id : "", zone);
     app.setLanguageEnvironment({{"LANGUAGE", ""}});
 
+    // Encryption asks for a password that can be typed at boot, twice.
+    EncryptionPage* encryption = window.encryptionPage();
+    std::vector<ui::TextField*> passwords;
+    findFields(encryption, passwords);
+    ASSERT_EQ(passwords.size(), 2u);
+    const auto isComplete = [&](const std::string& password, const std::string& confirm) {
+        passwords[0]->setText(password);
+        passwords[1]->setText(confirm);
+        return encryption->isComplete();
+    };
+    EXPECT_TRUE(isComplete("", ""));
+    encryption->setEncrypted(true);
+    EXPECT_FALSE(isComplete("", ""));
+    EXPECT_FALSE(isComplete("short", "short"));
+    EXPECT_FALSE(isComplete("correct horse", "correct"));
+    EXPECT_FALSE(isComplete("pässwörter", "pässwörter"));
+    EXPECT_TRUE(isComplete("correct horse", "correct horse"));
+    app.setLanguageEnvironment({{"LANGUAGE", "de"}});
+    encryption = window.encryptionPage();
+    EXPECT_TRUE(encryption->isComplete());
+    encryption->fill(options);
+    EXPECT_EQ(options.encryptionPassword, "correct horse");
+    encryption->setEncrypted(false);
+    encryption->fill(options);
+    EXPECT_EQ(options.encryptionPassword, "");
+    app.setLanguageEnvironment({{"LANGUAGE", ""}});
+
     // Summary text too long for its line wraps instead of being cut.
     SummaryItem item;
     item.setText("Ada", "ada · ada-pc");
@@ -106,8 +134,16 @@ TEST(InstallerWindow, languages)
     window.showStep(InstallerWindow::Step::Disk);
     window.window().grab();
     ui::TestInput::click(window.window(), primary);
+    EXPECT_EQ(window.step(), InstallerWindow::Step::Encryption);
+    window.showStep(InstallerWindow::Step::Encryption);
+    window.window().grab();
+    ui::TestInput::click(window.window(), primary);
     EXPECT_EQ(window.step(), InstallerWindow::Step::Account);
     window.showStep(InstallerWindow::Step::Account);
+    window.window().grab();
+    ui::TestInput::click(window.window(), back);
+    EXPECT_EQ(window.step(), InstallerWindow::Step::Encryption);
+    window.showStep(InstallerWindow::Step::Encryption);
     window.window().grab();
     ui::TestInput::click(window.window(), back);
     EXPECT_EQ(window.step(), InstallerWindow::Step::Disk);

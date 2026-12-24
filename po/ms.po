@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-installer\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-11-14 10:00+0800\n"
+"POT-Creation-Date: 2026-12-24 18:51+0800\n"
 "PO-Revision-Date: 2026-11-14 10:00+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -100,6 +100,51 @@ msgstr "Sistem fail tidak dapat disenaraikan."
 #: src/backend.cpp
 msgid "The partitions cannot be read."
 msgstr "Partisyen tidak dapat dibaca."
+
+#. TRANSLATORS: In an empty field that must be filled in.
+#: src/components.cpp
+msgid "Required"
+msgstr "Wajib"
+
+#: src/encryptionpage.cpp
+msgid "Disk Encryption"
+msgstr "Penyulitan Cakera"
+
+#: src/encryptionpage.cpp
+msgid "Keeps your files private if the computer is lost or stolen."
+msgstr "Memastikan fail anda kekal peribadi jika komputer hilang atau dicuri."
+
+#. TRANSLATORS: Beside a switch.
+#: src/encryptionpage.cpp
+msgid "Encrypt the disk"
+msgstr "Sulitkan cakera"
+
+#. TRANSLATORS: The password that unlocks the encrypted disk, not the account's.
+#: src/encryptionpage.cpp
+msgid "Disk password"
+msgstr "Kata laluan cakera"
+
+#. TRANSLATORS: In the empty field where the password is typed a second time.
+#: src/encryptionpage.cpp src/pages.cpp
+msgid "Verify"
+msgstr "Sahkan"
+
+#: src/encryptionpage.cpp
+msgid "Use only the letters A–Z, digits and common symbols: other characters cannot be typed when the computer starts."
+msgstr "Gunakan huruf A–Z, digit dan simbol biasa sahaja: aksara lain tidak boleh ditaip semasa komputer dimulakan."
+
+#: src/encryptionpage.cpp
+#, python-brace-format
+msgid "The password needs at least {count} characters."
+msgstr "Kata laluan mesti mempunyai sekurang-kurangnya {count} aksara."
+
+#: src/encryptionpage.cpp src/pages.cpp
+msgid "The passwords do not match."
+msgstr "Kata laluan tidak sepadan."
+
+#: src/encryptionpage.cpp
+msgid "You type this password each time the computer starts. If you forget it, your files cannot be recovered."
+msgstr "Anda menaip kata laluan ini setiap kali komputer dimulakan. Jika anda lupa, fail anda tidak dapat dipulihkan."
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
@@ -211,16 +256,6 @@ msgstr "Nama komputer"
 msgid "Password"
 msgstr "Kata laluan"
 
-#. TRANSLATORS: In the empty field where the password is typed a second time.
-#: src/pages.cpp
-msgid "Verify"
-msgstr "Sahkan"
-
-#. TRANSLATORS: In an empty field that must be filled in.
-#: src/pages.cpp
-msgid "Required"
-msgstr "Wajib"
-
 #: src/pages.cpp
 msgid "A user name starts with a lower-case letter and uses only a–z, 0–9, “-” and “_”."
 msgstr "Nama pengguna bermula dengan huruf kecil dan hanya menggunakan a–z, 0–9, “-” dan “_”."
@@ -233,10 +268,6 @@ msgstr "“{name}” telah digunakan oleh sistem. Pilih nama pengguna lain."
 #: src/pages.cpp
 msgid "A computer name uses only letters, digits and hyphens, and does not start or end with a hyphen."
 msgstr "Nama komputer hanya menggunakan huruf, digit dan tanda sempang, dan tidak bermula atau berakhir dengan tanda sempang."
-
-#: src/pages.cpp
-msgid "The passwords do not match."
-msgstr "Kata laluan tidak sepadan."
 
 #: src/pages.cpp
 msgid "Choose Your Time Zone"
@@ -263,11 +294,16 @@ msgstr "Sedia untuk Dipasang"
 msgid "Check your choices. Go back to change any of them."
 msgstr "Semak pilihan anda. Kembali untuk mengubah mana-mana pilihan."
 
-#. TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
 #: src/pages.cpp
 #, python-brace-format
 msgid "Partitioned manually, {disk}"
 msgstr "Dipartisyen secara manual, {disk}"
+
+#. TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
+#: src/pages.cpp
+#, python-brace-format
+msgid "Encrypted, {disk}"
+msgstr "Disulitkan, {disk}"
 
 #: src/pages.cpp
 msgid "No existing partition is erased."

@@ -38,7 +38,10 @@ public:
     void loadLayout(const std::string& disk,
                     std::function<void(installer::DiskLayout layout, std::vector<std::string> fileSystems,
                                        std::string error)> done);
-    // Starts the installation; an error when it could not start.
+    // The session's keyboard layout, empty when it is not known.
+    void loadKeyboardLayout(std::function<void(const std::string& layout)> done);
+    // Starts the installation, with the session's keyboard layout when the
+    // options have none; an error when it could not start.
     void install(const installer::Options& options, std::function<void(std::string error)> done);
     bool isRunning() const { return m_running; }
 
@@ -47,6 +50,7 @@ public:
     std::function<void(bool success, const std::string& error)> onFinished;
 
 private:
+    void sendInstall(const installer::Options& options, std::function<void(std::string error)> done);
     void finish(bool success, const std::string& error);
     void keepDisplayOn(bool on);
 
@@ -55,6 +59,8 @@ private:
     cutefish::base::dbus::PendingCall m_disksCall;
     cutefish::base::dbus::PendingCall m_layoutCall;
     cutefish::base::dbus::PendingCall m_fileSystemsCall;
+    std::unique_ptr<cutefish::base::dbus::Proxy> m_keyboard;
+    cutefish::base::dbus::PendingCall m_keyboardCall;
     cutefish::base::dbus::PendingCall m_installCall;
     cutefish::base::dbus::Match m_progress;
     cutefish::base::dbus::Match m_finished;

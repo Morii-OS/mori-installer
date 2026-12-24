@@ -25,6 +25,10 @@ struct Mount
 // The mounts by UUID, the root first.
 std::string fstab(const std::vector<Mount>& mounts);
 
+// /etc/crypttab for the LUKS partition with this UUID, opened under the name
+// before the root file system on it is mounted.
+std::string crypttab(const std::string& name, const std::string& uuid);
+
 // sfdisk --append's input for one partition, in sectors; GPT partitions get
 // the name.
 std::string newPartition(uint64_t startSector, uint64_t sizeSectors, const std::string& type, const std::string& name);
@@ -45,8 +49,26 @@ std::string defaultLocale(std::string_view defaultLocaleFile, const std::string&
 // missing.
 std::string localeGen(std::string_view localeGenFile, const std::string& locale);
 
+// /etc/default/keyboard with the layout, or layout-variant, as the only one;
+// the other settings stay.
+std::string defaultKeyboard(std::string_view defaultKeyboardFile, const std::string& layout);
+
 // AccountsService's file for an account whose picture is the icon.
 std::string accountsServiceUser(const std::string& icon);
+
+// A device on top of a disk's partitions, such as an unlocked LUKS volume.
+struct MappedDevice
+{
+    // As in /dev/mapper.
+    std::string name;
+    // The kernel's device, such as "/dev/dm-0".
+    std::string path;
+    bool encrypted = false;
+};
+
+// The mapped devices of lsblk --raw --noheadings --output KNAME,TYPE,NAME,
+// each before the ones it lies on.
+std::vector<MappedDevice> mappedDevices(std::string_view lsblkOutput);
 
 // The groups a new user joins when the system has them.
 const std::vector<std::string>& userGroups();

@@ -4,7 +4,7 @@ Installs Cutefish from the live system onto a disk. It opens full screen when
 the live session starts, with the choice to try the system first; "Install
 Cutefish" in the launcher brings it back.
 
-The installer erases the chosen disk, copies the live image onto it, creates
+The installer erases the chosen disk, encrypts it if asked to, copies the live image onto it, creates
 the first user and installs the boot loader. The work is done as root by
 `cutefish-installer-service`, a D-Bus activated system service, which only
 runs from a live medium.
@@ -12,7 +12,8 @@ runs from a live medium.
 ## Dependencies
 
 The installer uses cutefish-toolkit; GoogleTest for the tests. At run time
-the service needs util-linux, fdisk, e2fsprogs, dosfstools and squashfs-tools.
+the service needs util-linux, fdisk, e2fsprogs, dosfstools, squashfs-tools, dmsetup and
+cryptsetup-initramfs.
 
 ```sh
 sudo apt install cmake pkg-config libgtest-dev

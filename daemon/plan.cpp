@@ -41,6 +41,14 @@ std::string fstab(const std::vector<Mount>& mounts)
     return text;
 }
 
+std::string crypttab(const std::string& name, const std::string& uuid)
+{
+    // initramfs: the hook that looks for the root's own device runs in a
+    // chroot and must not have to find it.
+    return "# <target name> <source device> <key file> <options>\n"
+            + name + " UUID=" + uuid + " none luks,discard,initramfs\n";
+}
+
 std::string newPartition(uint64_t startSector, uint64_t sizeSectors, const std::string& type, const std::string& name)
 {
     std::string line = "start=" + std::to_string(startSector) + ", size=" + std::to_string(sizeSectors) + ", type=" + type;
@@ -111,11 +119,41 @@ std::string localeGen(std::string_view localeGenFile, const std::string& locale)
     return text;
 }
 
+std::string defaultKeyboard(std::string_view defaultKeyboardFile, const std::string& layout)
+{
+    const size_t dash = layout.find('-');
+    std::string text;
+    for (const std::string& line : strings::split(defaultKeyboardFile, '\n')) {
+        if (!line.empty() && !line.starts_with("XKBLAYOUT=") && !line.starts_with("XKBVARIANT="))
+            text += line + '\n';
+    }
+    text += "XKBLAYOUT=\"" + layout.substr(0, dash) + "\"\n";
+    text += "XKBVARIANT=\"" + (dash == std::string::npos ? std::string() : layout.substr(dash + 1)) + "\"\n";
+    return text;
+}
+
 std::string accountsServiceUser(const std::string& icon)
 {
     return "[User]\n"
            "Icon=" + icon + "\n"
            "SystemAccount=false\n";
+}
+
+std::vector<MappedDevice> mappedDevices(std::string_view lsblkOutput)
+{
+    // lsblk lists a device after the one it lies on, and once for each.
+    std::vector<MappedDevice> devices;
+    std::vector<std::string> lines = strings::split(lsblkOutput, '\n');
+    std::reverse(lines.begin(), lines.end());
+    for (const std::string& line : lines) {
+        const std::vector<std::string> fields = strings::splitWhitespace(line);
+        if (fields.size() != 3 || !fields[0].starts_with("dm-"))
+            continue;
+        const std::string path = "/dev/" + fields[0];
+        if (std::none_of(devices.begin(), devices.end(), [&path](const MappedDevice& device) { return device.path == path; }))
+            devices.push_back({fields[2], path, fields[1] == "crypt"});
+    }
+    return devices;
 }
 
 std::vector<std::string> existingGroups(std::string_view groupFile, const std::vector<std::string>& wanted)

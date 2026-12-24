@@ -2,11 +2,11 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-installer\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos/cutefish-installer/issues\n"
-"POT-Creation-Date: 2026-11-14 10:00+0800\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"POT-Creation-Date: 2026-12-24 18:51+0800\n"
 "PO-Revision-Date: 2026-12-06 18:15+0200\n"
-"Last-Translator: Ayman Salem <slayerbuggy9@gmail.com>\n"
-"Language-Team: Arabic\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -101,6 +101,51 @@ msgstr "تعذر سرد أنظمة الملفات."
 #: src/backend.cpp
 msgid "The partitions cannot be read."
 msgstr "تعذرت قراءة الأقسام."
+
+#. TRANSLATORS: In an empty field that must be filled in.
+#: src/components.cpp
+msgid "Required"
+msgstr "مطلوب"
+
+#: src/encryptionpage.cpp
+msgid "Disk Encryption"
+msgstr "تشفير القرص"
+
+#: src/encryptionpage.cpp
+msgid "Keeps your files private if the computer is lost or stolen."
+msgstr "يحافظ على خصوصية ملفاتك إذا فُقد الحاسوب أو سُرق."
+
+#. TRANSLATORS: Beside a switch.
+#: src/encryptionpage.cpp
+msgid "Encrypt the disk"
+msgstr "تشفير القرص"
+
+#. TRANSLATORS: The password that unlocks the encrypted disk, not the account's.
+#: src/encryptionpage.cpp
+msgid "Disk password"
+msgstr "كلمة مرور القرص"
+
+#. TRANSLATORS: In the empty field where the password is typed a second time.
+#: src/encryptionpage.cpp src/pages.cpp
+msgid "Verify"
+msgstr "تأكيد"
+
+#: src/encryptionpage.cpp
+msgid "Use only the letters A–Z, digits and common symbols: other characters cannot be typed when the computer starts."
+msgstr "استخدم فقط الحروف A–Z والأرقام والرموز الشائعة: لا يمكن كتابة الأحرف الأخرى عند بدء تشغيل الحاسوب."
+
+#: src/encryptionpage.cpp
+#, python-brace-format
+msgid "The password needs at least {count} characters."
+msgstr "يجب ألا تقل كلمة المرور عن {count} أحرف."
+
+#: src/encryptionpage.cpp src/pages.cpp
+msgid "The passwords do not match."
+msgstr "كلمتا السر غير متطابقتين."
+
+#: src/encryptionpage.cpp
+msgid "You type this password each time the computer starts. If you forget it, your files cannot be recovered."
+msgstr "تُدخل كلمة المرور هذه في كل مرة يبدأ فيها الحاسوب. إذا نسيتها فلا يمكن استعادة ملفاتك."
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
@@ -212,16 +257,6 @@ msgstr "اسم الحاسوب"
 msgid "Password"
 msgstr "كلمة السر"
 
-#. TRANSLATORS: In the empty field where the password is typed a second time.
-#: src/pages.cpp
-msgid "Verify"
-msgstr "تأكيد"
-
-#. TRANSLATORS: In an empty field that must be filled in.
-#: src/pages.cpp
-msgid "Required"
-msgstr "مطلوب"
-
 #: src/pages.cpp
 msgid "A user name starts with a lower-case letter and uses only a–z, 0–9, “-” and “_”."
 msgstr "يبدأ اسم المستخدم بحرف صغير ويستخدم فقط a–z و 0–9 و \"-\" و \"_\"."
@@ -234,10 +269,6 @@ msgstr "\"{name}\" محجوز من قِبل النظام. اختر اسم مست
 #: src/pages.cpp
 msgid "A computer name uses only letters, digits and hyphens, and does not start or end with a hyphen."
 msgstr "يستخدم اسم الحاسوب حروفًا وأرقامًا وشرطات فقط، ولا يبدأ بشرطة أو ينتهي بها."
-
-#: src/pages.cpp
-msgid "The passwords do not match."
-msgstr "كلمتا السر غير متطابقتين."
 
 #: src/pages.cpp
 msgid "Choose Your Time Zone"
@@ -264,11 +295,16 @@ msgstr "جاهز للتثبيت"
 msgid "Check your choices. Go back to change any of them."
 msgstr "تحقق من اختياراتك. ارجع لتغيير أي منها."
 
-#. TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
 #: src/pages.cpp
 #, python-brace-format
 msgid "Partitioned manually, {disk}"
 msgstr "مقسّم يدويًا، {disk}"
+
+#. TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
+#: src/pages.cpp
+#, python-brace-format
+msgid "Encrypted, {disk}"
+msgstr "مشفّر، {disk}"
 
 #: src/pages.cpp
 msgid "No existing partition is erased."

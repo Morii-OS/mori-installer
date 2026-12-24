@@ -54,6 +54,39 @@ TEST(Plan, fstab)
                     "UUID=S none swap sw 0 0\n");
 }
 
+TEST(Plan, crypttab)
+{
+    EXPECT_EQ(plan::crypttab("root", "U"), "# <target name> <source device> <key file> <options>\n"
+                                           "root UUID=U none luks,discard,initramfs\n");
+}
+
+TEST(Plan, defaultKeyboard)
+{
+    const std::string file = "# KEYBOARD\nXKBMODEL=\"pc105\"\nXKBLAYOUT=\"us\"\nXKBVARIANT=\"\"\nBACKSPACE=\"guess\"\n";
+    EXPECT_EQ(plan::defaultKeyboard(file, "de"),
+              "# KEYBOARD\nXKBMODEL=\"pc105\"\nBACKSPACE=\"guess\"\nXKBLAYOUT=\"de\"\nXKBVARIANT=\"\"\n");
+    EXPECT_EQ(plan::defaultKeyboard("", "us-altgr-intl"), "XKBLAYOUT=\"us\"\nXKBVARIANT=\"altgr-intl\"\n");
+}
+
+TEST(Plan, mappedDevices)
+{
+    // An encrypted partition with a volume group on it, whose one volume
+    // lies on a second partition too.
+    const std::vector<plan::MappedDevice> devices = plan::mappedDevices("sda disk sda\n"
+                                                                        "sda1 part sda1\n"
+                                                                        "sda2 part sda2\n"
+                                                                        "dm-0 crypt luks-1\n"
+                                                                        "dm-1 lvm vg-root\n"
+                                                                        "sda3 part sda3\n"
+                                                                        "dm-1 lvm vg-root\n");
+    ASSERT_EQ(devices.size(), 2u);
+    EXPECT_EQ(devices[0].name, "vg-root");
+    EXPECT_EQ(devices[0].path, "/dev/dm-1");
+    EXPECT_FALSE(devices[0].encrypted);
+    EXPECT_EQ(devices[1].name, "luks-1");
+    EXPECT_TRUE(devices[1].encrypted);
+}
+
 TEST(Plan, grub)
 {
     EXPECT_EQ(plan::grubConfig(), "GRUB_DISABLE_OS_PROBER=false\n"

@@ -4,6 +4,7 @@
 #include "installerwindow.h"
 
 #include "components.h"
+#include "encryptionpage.h"
 #include "pages.h"
 #include "partitionpage.h"
 
@@ -132,6 +133,7 @@ void InstallerWindow::buildPages()
     m_disk = pages->addChild<DiskPage>();
     m_partition = pages->addChild<PartitionPage>(std::filesystem::exists("/sys/firmware/efi"));
     m_partition->setWindow(&m_window);
+    m_encryption = pages->addChild<EncryptionPage>();
     m_account = pages->addChild<AccountPage>();
     m_timeZone = pages->addChild<TimeZonePage>();
     m_summary = pages->addChild<SummaryPage>();
@@ -140,6 +142,8 @@ void InstallerWindow::buildPages()
 
     m_disk->onSelectionChanged = [this] { updateButtons(); };
     m_partition->onChanged = [this] { updateButtons(); };
+    m_encryption->onChanged = [this] { updateButtons(); };
+    m_encryption->onAccepted = [this] { primaryClicked(); };
     m_account->onChanged = [this] { updateButtons(); };
     m_account->onAccepted = [this] { primaryClicked(); };
     m_timeZone->onSelectionChanged = [this] { updateButtons(); };
@@ -154,11 +158,12 @@ void InstallerWindow::retranslate()
     std::vector<std::unique_ptr<View>> previous;
     const DiskPage* disk = m_disk;
     const PartitionPage* partition = m_partition;
+    const EncryptionPage* encryption = m_encryption;
     const AccountPage* account = m_account;
     const TimeZonePage* timeZone = m_timeZone;
     const ProgressPage* progress = m_progress;
-    for (View* page : std::initializer_list<View*> {m_welcome, m_disk, m_partition, m_account, m_timeZone, m_summary,
-                                                    m_progress, m_result})
+    for (View* page : std::initializer_list<View*> {m_welcome, m_disk, m_partition, m_encryption, m_account, m_timeZone,
+                                                    m_summary, m_progress, m_result})
         previous.push_back(m_root->pages->takeChild(page));
     buildPages();
 
@@ -166,6 +171,7 @@ void InstallerWindow::retranslate()
     if (const DiskInfo* chosen = m_disk->selectedDisk(); chosen && m_manual)
         m_partition->setLoading(chosen->model.empty() ? chosen->path : chosen->model);
     m_partition->takeStateFrom(*partition);
+    m_encryption->takeStateFrom(*encryption);
     m_account->takeStateFrom(*account);
     m_timeZone->takeStateFrom(*timeZone);
     if (int(m_step) >= int(Step::Summary) && m_disk->selectedDisk() && m_timeZone->selectedZone())
@@ -210,6 +216,8 @@ Page* InstallerWindow::page(Step step) const
         return m_disk;
     case Step::Partition:
         return m_partition;
+    case Step::Encryption:
+        return m_encryption;
     case Step::Account:
         return m_account;
     case Step::TimeZone:
@@ -269,6 +277,8 @@ void InstallerWindow::go(Step step)
         m_leaving = nullptr;
         if (entering == m_account)
             m_account->focusFirstField();
+        if (entering == m_encryption)
+            m_encryption->focusFirstField();
     };
     m_transition->start();
 
@@ -312,6 +322,9 @@ void InstallerWindow::updateButtons()
     case Step::Partition:
         primary->setEnabled(m_partition->isComplete());
         break;
+    case Step::Encryption:
+        primary->setEnabled(m_encryption->isComplete());
+        break;
     case Step::Account:
         primary->setEnabled(m_account->isComplete());
         break;
@@ -350,6 +363,10 @@ void InstallerWindow::primaryClicked()
         break;
     case Step::Disk:
         m_manual = false;
+        go(Step::Encryption);
+        break;
+    case Step::Encryption:
+        recordPasswordLayout();
         go(Step::Account);
         break;
     case Step::Partition:
@@ -390,10 +407,11 @@ void InstallerWindow::backClicked()
         go(Step::Welcome);
         break;
     case Step::Partition:
+    case Step::Encryption:
         go(Step::Disk);
         break;
     case Step::Account:
-        go(m_manual ? Step::Partition : Step::Disk);
+        go(m_manual ? Step::Partition : Step::Encryption);
         break;
     case Step::TimeZone:
         go(Step::Account);
@@ -441,6 +459,8 @@ void InstallerWindow::fillSummary()
 {
     installer::Options options;
     m_account->fill(options);
+    if (!m_manual)
+        m_encryption->fill(options);
     m_summary->setSummary(options, *m_disk->selectedDisk(), *m_timeZone->selectedZone(),
                           m_manual ? &m_partition->plan() : nullptr);
 }
@@ -461,15 +481,33 @@ void InstallerWindow::loadLayout()
     });
 }
 
+// The layout may change before the installation, for the full name, and the
+// user may come back to this page without typing the password again.
+void InstallerWindow::recordPasswordLayout()
+{
+    installer::Options options;
+    m_encryption->fill(options);
+    if (options.encryptionPassword.empty()
+        || (options.encryptionPassword == m_layoutPassword && !m_passwordLayout.empty()))
+        return;
+    m_layoutPassword = options.encryptionPassword;
+    m_passwordLayout.clear();
+    m_backend.loadKeyboardLayout([this](const std::string& layout) { m_passwordLayout = layout; });
+}
+
 void InstallerWindow::install()
 {
     installer::Options options;
     options.disk = m_disk->selectedDisk()->path;
     if (m_manual)
         options.partitioning = m_partition->plan().toMap();
+    else
+        m_encryption->fill(options);
     m_account->fill(options);
     options.timeZone = m_timeZone->selectedZone()->id;
     options.language = m_language->selectedLanguage().locale;
+    if (!options.encryptionPassword.empty())
+        options.keyboardLayout = m_passwordLayout;
 
     m_progress->setProgress(installer::kStagePrepare, 0);
     go(Step::Progress);

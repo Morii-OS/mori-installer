@@ -6,6 +6,8 @@ add_library(installer-ui STATIC
     backend.h
     components.cpp
     components.h
+    encryptionpage.cpp
+    encryptionpage.h
     installerwindow.cpp
     installerwindow.h
     languages.cpp

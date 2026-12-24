@@ -41,7 +41,7 @@ static constexpr double kFormatColumn = 544;
 static constexpr double kFormatWidth = 80;
 static constexpr double kFileSystemWidth = 120;
 static constexpr double kDialogWidth = 420;
-static constexpr double kFieldHeight = 32;
+static constexpr double kDialogFieldHeight = 32;
 static constexpr double kDialogRow = 44;
 static constexpr double kCaptionWidth = 120;
 static constexpr double kCaptionGap = 12;
@@ -373,7 +373,7 @@ public:
     DialogButton* cancelButton() const { return m_cancel; }
     DialogButton* acceptButton() const { return m_accept; }
 
-    double heightForWidth(double) const override { return rows() * kDialogRow + kGap + kFieldHeight; }
+    double heightForWidth(double) const override { return rows() * kDialogRow + kGap + kDialogFieldHeight; }
 
 protected:
     void layout() override
@@ -389,7 +389,7 @@ protected:
             const double captionHeight = caption->sizeHint().height;
             caption->setColor(theme.disabledText);
             caption->setGeometry({0, y + rounding::centeredStart(kDialogRow, captionHeight), captionWidth, captionHeight});
-            field->setGeometry({captionWidth, y + rounding::centeredStart(kDialogRow, kFieldHeight), fieldWidth, kFieldHeight});
+            field->setGeometry({captionWidth, y + rounding::centeredStart(kDialogRow, kDialogFieldHeight), fieldWidth, kDialogFieldHeight});
             y += kDialogRow;
         };
         if (m_mode == Mode::Add) {
@@ -406,8 +406,8 @@ protected:
         }
         y += kGap;
         const double buttonWidth = 96;
-        m_accept->setGeometry({width - buttonWidth, y, buttonWidth, kFieldHeight});
-        m_cancel->setGeometry({width - 2 * buttonWidth - 8, y, buttonWidth, kFieldHeight});
+        m_accept->setGeometry({width - buttonWidth, y, buttonWidth, kDialogFieldHeight});
+        m_cancel->setGeometry({width - 2 * buttonWidth - 8, y, buttonWidth, kDialogFieldHeight});
     }
 
 private:

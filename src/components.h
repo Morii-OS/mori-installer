@@ -15,6 +15,7 @@
 
 namespace cutefish::ui {
 class Icon;
+class TextField;
 class ThemeIcon;
 }
 
@@ -34,6 +35,12 @@ inline constexpr double kCardRadius = 12;
 inline constexpr double kCardInset = 4;
 // From a card's edges to the text and pictures on it.
 inline constexpr double kCardPadding = 20;
+// A form's rows, the fields in them and the gap from a caption to its field.
+inline constexpr double kFormRowHeight = 44;
+inline constexpr double kFieldHeight = 36;
+inline constexpr double kFormCaptionGap = 24;
+// Between a form and the message under it.
+inline constexpr double kMessageGap = 10;
 
 // The path of one of the installer's own files, such as "logo.svg".
 std::string dataPath(const std::string& name);
@@ -74,6 +81,23 @@ protected:
 
 private:
     double m_rowHeight = 0;
+};
+
+// The card of a form's fields, with a line between the two that share a row.
+class FormCard : public Card
+{
+public:
+    cutefish::ui::TextField* addTextField();
+    // The two fields side by side in the space, a password and its second
+    // typing; the line shows with them.
+    void setPairGeometry(cutefish::ui::TextField* first, cutefish::ui::TextField* second,
+                         const cutefish::ui::RectF& space, bool visible = true);
+
+protected:
+    void paint(cutefish::ui::Painter& painter) override;
+
+private:
+    cutefish::ui::RectF m_divider;
 };
 
 // A row of a card to choose: an icon and a title over a detail, with a check

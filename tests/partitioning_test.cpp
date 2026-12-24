@@ -45,6 +45,24 @@ TEST(Partitioning, eraseDisk)
     EXPECT_EQ(bios.partitions()[0].size, kMiB);
     EXPECT_TRUE(bios.partitions()[0].fsType.empty());
     EXPECT_EQ(bios.problem(false), "");
+
+    // The boot loader reads /boot, not the encrypted root.
+    for (const bool firmware : {true, false}) {
+        const PartitionPlan encrypted = PartitionPlan::eraseDisk(windowsDisk(), firmware, true);
+        ASSERT_EQ(encrypted.partitions().size(), 3u);
+        const PlannedPartition& first = encrypted.partitions()[0];
+        const PlannedPartition& boot = encrypted.partitions()[1];
+        const PlannedPartition& root = encrypted.partitions()[2];
+        EXPECT_EQ(first.mountPoint, firmware ? "/boot/efi" : kMountBiosBoot);
+        EXPECT_EQ(boot.mountPoint, "/boot");
+        EXPECT_EQ(boot.fsType, "ext4");
+        EXPECT_EQ(boot.start, first.start + first.size);
+        EXPECT_EQ(boot.size, kBootSize);
+        EXPECT_EQ(root.mountPoint, "/");
+        EXPECT_EQ(root.start, boot.start + boot.size);
+        EXPECT_EQ(root.start + root.size, (100 * kGB / kMiB - 1) * kMiB);
+        EXPECT_EQ(encrypted.problem(firmware), "");
+    }
 }
 
 TEST(Partitioning, besideWindows)

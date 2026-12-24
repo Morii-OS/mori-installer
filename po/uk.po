@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-installer\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-11-14 10:00+0800\n"
+"POT-Creation-Date: 2026-12-24 18:51+0800\n"
 "PO-Revision-Date: 2026-11-29 12:00+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -100,6 +100,51 @@ msgstr "Не вдається отримати список файлових с�
 #: src/backend.cpp
 msgid "The partitions cannot be read."
 msgstr "Не вдається прочитати розділи."
+
+#. TRANSLATORS: In an empty field that must be filled in.
+#: src/components.cpp
+msgid "Required"
+msgstr "Обов’язково"
+
+#: src/encryptionpage.cpp
+msgid "Disk Encryption"
+msgstr "Шифрування диска"
+
+#: src/encryptionpage.cpp
+msgid "Keeps your files private if the computer is lost or stolen."
+msgstr "Захищає ваші файли, якщо комп’ютер загублено або викрадено."
+
+#. TRANSLATORS: Beside a switch.
+#: src/encryptionpage.cpp
+msgid "Encrypt the disk"
+msgstr "Зашифрувати диск"
+
+#. TRANSLATORS: The password that unlocks the encrypted disk, not the account's.
+#: src/encryptionpage.cpp
+msgid "Disk password"
+msgstr "Пароль диска"
+
+#. TRANSLATORS: In the empty field where the password is typed a second time.
+#: src/encryptionpage.cpp src/pages.cpp
+msgid "Verify"
+msgstr "Повторіть пароль"
+
+#: src/encryptionpage.cpp
+msgid "Use only the letters A–Z, digits and common symbols: other characters cannot be typed when the computer starts."
+msgstr "Використовуйте лише літери A–Z, цифри та звичайні символи: інші знаки не можна ввести під час запуску комп’ютера."
+
+#: src/encryptionpage.cpp
+#, python-brace-format
+msgid "The password needs at least {count} characters."
+msgstr "Пароль має містити щонайменше {count} символів."
+
+#: src/encryptionpage.cpp src/pages.cpp
+msgid "The passwords do not match."
+msgstr "Паролі не збігаються."
+
+#: src/encryptionpage.cpp
+msgid "You type this password each time the computer starts. If you forget it, your files cannot be recovered."
+msgstr "Цей пароль потрібно вводити під час кожного запуску комп’ютера. Якщо ви його забудете, відновити файли буде неможливо."
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
@@ -211,16 +256,6 @@ msgstr "Ім’я комп’ютера"
 msgid "Password"
 msgstr "Пароль"
 
-#. TRANSLATORS: In the empty field where the password is typed a second time.
-#: src/pages.cpp
-msgid "Verify"
-msgstr "Повторіть пароль"
-
-#. TRANSLATORS: In an empty field that must be filled in.
-#: src/pages.cpp
-msgid "Required"
-msgstr "Обов’язково"
-
 #: src/pages.cpp
 msgid "A user name starts with a lower-case letter and uses only a–z, 0–9, “-” and “_”."
 msgstr "Ім’я користувача починається з малої літери й містить лише a–z, 0–9, «-» і «_»."
@@ -233,10 +268,6 @@ msgstr "«{name}» зайняте системою. Виберіть інше і
 #: src/pages.cpp
 msgid "A computer name uses only letters, digits and hyphens, and does not start or end with a hyphen."
 msgstr "Ім’я комп’ютера містить лише літери, цифри й дефіси та не починається й не закінчується дефісом."
-
-#: src/pages.cpp
-msgid "The passwords do not match."
-msgstr "Паролі не збігаються."
 
 #: src/pages.cpp
 msgid "Choose Your Time Zone"
@@ -263,11 +294,16 @@ msgstr "Усе готово до встановлення"
 msgid "Check your choices. Go back to change any of them."
 msgstr "Перевірте свій вибір. Поверніться назад, щоб щось змінити."
 
-#. TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
 #: src/pages.cpp
 #, python-brace-format
 msgid "Partitioned manually, {disk}"
 msgstr "Розмічено вручну, {disk}"
+
+#. TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
+#: src/pages.cpp
+#, python-brace-format
+msgid "Encrypted, {disk}"
+msgstr "Зашифровано, {disk}"
 
 #: src/pages.cpp
 msgid "No existing partition is erased."

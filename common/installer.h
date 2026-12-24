@@ -38,6 +38,12 @@ struct Options
     // The file name of the preset the account's picture is; empty leaves the
     // choice to the service.
     std::string picture;
+    // What unlocks the disk when the computer starts; empty leaves the disk
+    // unencrypted. Only when the disk is erased.
+    std::string encryptionPassword;
+    // The xkb layout, or layout-variant, such as "de-neo"; empty keeps the
+    // live system's.
+    std::string keyboardLayout;
     // A PartitionPlan's toMap(), empty to erase the disk.
     cutefish::base::dbus::VariantMap partitioning;
 };
@@ -54,6 +60,13 @@ bool isValidHostName(std::string_view name);
 bool isValidLocale(const std::string& locale, const std::string& supported = "/usr/share/i18n/SUPPORTED");
 // A plain file name, as Options::picture is one.
 bool isValidPictureName(std::string_view name);
+// A password that can be typed on the screen that asks for it when the
+// computer starts: printable ASCII, at least kMinimumEncryptionPassword long.
+bool isValidEncryptionPassword(std::string_view password);
+inline constexpr size_t kMinimumEncryptionPassword = 8;
+inline constexpr size_t kMaximumEncryptionPassword = 128;
+// A layout's name, as Options::keyboardLayout is one.
+bool isValidKeyboardLayout(std::string_view layout);
 // An Area/Location name below `zoneinfo` that names a zone file.
 bool isValidTimeZone(const std::string& zone, const std::string& zoneinfo = "/usr/share/zoneinfo");
 // The first word of the full name in lower case, when it is plain ASCII;

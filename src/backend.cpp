@@ -15,9 +15,13 @@ using cutefish::i18n::tr;
 Backend::Backend(dbus::Connection* systemBus, dbus::Connection* sessionBus)
     : m_bus(systemBus)
 {
-    if (sessionBus)
+    if (sessionBus) {
+        m_keyboard = std::make_unique<dbus::Proxy>(sessionBus, "org.cutefish.Keyboard1", "/org/cutefish/Keyboard1",
+                                                   "org.cutefish.Keyboard1");
+        m_keyboard->setTimeout(std::chrono::seconds(5));
         m_screenSaver = std::make_unique<dbus::Proxy>(sessionBus, "org.freedesktop.ScreenSaver", "/ScreenSaver",
                                                       "org.freedesktop.ScreenSaver");
+    }
     if (!m_bus)
         return;
     m_proxy = std::make_unique<dbus::Proxy>(m_bus, installer::kService, installer::kPath, installer::kInterface);
@@ -106,6 +110,18 @@ void Backend::loadLayout(const std::string& disk,
     });
 }
 
+void Backend::loadKeyboardLayout(std::function<void(const std::string& layout)> done)
+{
+    if (!m_keyboard) {
+        done({});
+        return;
+    }
+    m_keyboardCall = m_keyboard->getPropertyAsync("layout", [done = std::move(done)](const dbus::Reply& reply) {
+        const std::optional<dbus::Variant> layout = reply.value<dbus::Variant>();
+        done(layout ? layout->value<std::string>() : std::string());
+    });
+}
+
 void Backend::install(const installer::Options& options, std::function<void(std::string error)> done)
 {
     if (!m_proxy) {
@@ -113,6 +129,19 @@ void Backend::install(const installer::Options& options, std::function<void(std:
         return;
     }
     m_running = true;
+    if (!options.keyboardLayout.empty()) {
+        sendInstall(options, std::move(done));
+        return;
+    }
+    loadKeyboardLayout([this, options = options, done = std::move(done)](const std::string& layout) mutable {
+        // Without one the installed system keeps the live system's.
+        options.keyboardLayout = layout;
+        sendInstall(options, std::move(done));
+    });
+}
+
+void Backend::sendInstall(const installer::Options& options, std::function<void(std::string error)> done)
+{
     m_installCall = m_proxy->callAsync(
             "Install",
             [this, done](const dbus::Reply& reply) {

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-installer\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-11-14 10:00+0800\n"
+"POT-Creation-Date: 2026-12-24 18:51+0800\n"
 "PO-Revision-Date: 2026-11-13 17:29+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -100,6 +100,51 @@ msgstr "파일 시스템 목록을 가져올 수 없습니다."
 #: src/backend.cpp
 msgid "The partitions cannot be read."
 msgstr "파티션을 읽을 수 없습니다."
+
+#. TRANSLATORS: In an empty field that must be filled in.
+#: src/components.cpp
+msgid "Required"
+msgstr "필수"
+
+#: src/encryptionpage.cpp
+msgid "Disk Encryption"
+msgstr "디스크 암호화"
+
+#: src/encryptionpage.cpp
+msgid "Keeps your files private if the computer is lost or stolen."
+msgstr "컴퓨터를 분실하거나 도난당해도 파일을 안전하게 보호합니다."
+
+#. TRANSLATORS: Beside a switch.
+#: src/encryptionpage.cpp
+msgid "Encrypt the disk"
+msgstr "디스크 암호화"
+
+#. TRANSLATORS: The password that unlocks the encrypted disk, not the account's.
+#: src/encryptionpage.cpp
+msgid "Disk password"
+msgstr "디스크 암호"
+
+#. TRANSLATORS: In the empty field where the password is typed a second time.
+#: src/encryptionpage.cpp src/pages.cpp
+msgid "Verify"
+msgstr "확인"
+
+#: src/encryptionpage.cpp
+msgid "Use only the letters A–Z, digits and common symbols: other characters cannot be typed when the computer starts."
+msgstr "영문자 A–Z, 숫자, 일반 기호만 사용하세요. 다른 문자는 컴퓨터를 시작할 때 입력할 수 없습니다."
+
+#: src/encryptionpage.cpp
+#, python-brace-format
+msgid "The password needs at least {count} characters."
+msgstr "암호는 {count}자 이상이어야 합니다."
+
+#: src/encryptionpage.cpp src/pages.cpp
+msgid "The passwords do not match."
+msgstr "암호가 일치하지 않습니다."
+
+#: src/encryptionpage.cpp
+msgid "You type this password each time the computer starts. If you forget it, your files cannot be recovered."
+msgstr "컴퓨터를 시작할 때마다 이 암호를 입력합니다. 암호를 잊어버리면 파일을 복구할 수 없습니다."
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
@@ -211,16 +256,6 @@ msgstr "컴퓨터 이름"
 msgid "Password"
 msgstr "암호"
 
-#. TRANSLATORS: In the empty field where the password is typed a second time.
-#: src/pages.cpp
-msgid "Verify"
-msgstr "확인"
-
-#. TRANSLATORS: In an empty field that must be filled in.
-#: src/pages.cpp
-msgid "Required"
-msgstr "필수"
-
 #: src/pages.cpp
 msgid "A user name starts with a lower-case letter and uses only a–z, 0–9, “-” and “_”."
 msgstr "사용자 이름은 영문 소문자로 시작해야 하며 a–z, 0–9, “-”, “_”만 사용할 수 있습니다."
@@ -233,10 +268,6 @@ msgstr "“{name}” 이름은 시스템에서 사용 중입니다. 다른 사�
 #: src/pages.cpp
 msgid "A computer name uses only letters, digits and hyphens, and does not start or end with a hyphen."
 msgstr "컴퓨터 이름에는 영문자, 숫자, 하이픈만 사용할 수 있으며 하이픈으로 시작하거나 끝날 수 없습니다."
-
-#: src/pages.cpp
-msgid "The passwords do not match."
-msgstr "암호가 일치하지 않습니다."
 
 #: src/pages.cpp
 msgid "Choose Your Time Zone"
@@ -263,11 +294,16 @@ msgstr "설치 준비 완료"
 msgid "Check your choices. Go back to change any of them."
 msgstr "선택한 내용을 확인하십시오. 변경하려면 뒤로 돌아가십시오."
 
-#. TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
 #: src/pages.cpp
 #, python-brace-format
 msgid "Partitioned manually, {disk}"
 msgstr "수동 파티션, {disk}"
+
+#. TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
+#: src/pages.cpp
+#, python-brace-format
+msgid "Encrypted, {disk}"
+msgstr "암호화됨, {disk}"
 
 #: src/pages.cpp
 msgid "No existing partition is erased."

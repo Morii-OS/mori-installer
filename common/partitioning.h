@@ -18,6 +18,7 @@ inline constexpr uint64_t kMiB = uint64_t(1) << 20;
 inline constexpr uint64_t kMinimumRootSize = 12'000'000'000;
 inline constexpr uint64_t kMinimumEspSize = 32 * kMiB;
 inline constexpr uint64_t kEspSize = 512 * kMiB;
+inline constexpr uint64_t kBootSize = 1024 * kMiB;
 
 // What a partition is for, besides a directory: swap, or the space GRUB's
 // core takes on a GPT disk booted by a BIOS.
@@ -92,8 +93,9 @@ public:
     PartitionPlan() = default;
     explicit PartitionPlan(DiskLayout layout);
     // A new GPT table with an EFI system partition, or a BIOS boot partition,
-    // and the rest for the system.
-    static PartitionPlan eraseDisk(DiskLayout layout, bool uefi);
+    // and the rest for the system. An encrypted system gets a /boot of its
+    // own, which stays readable for the boot loader.
+    static PartitionPlan eraseDisk(DiskLayout layout, bool uefi, bool encrypted = false);
 
     const DiskLayout& layout() const { return m_layout; }
     bool hasNewTable() const { return m_newTable; }

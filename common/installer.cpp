@@ -6,6 +6,7 @@
 #include "base/file.h"
 #include "base/strings.h"
 
+#include <algorithm>
 #include <sys/stat.h>
 
 namespace dbus = cutefish::base::dbus;
@@ -32,6 +33,10 @@ dbus::VariantMap toMap(const Options& options)
         map["language"] = dbus::Variant(options.language);
     if (!options.picture.empty())
         map["picture"] = dbus::Variant(options.picture);
+    if (!options.encryptionPassword.empty())
+        map["encryptionPassword"] = dbus::Variant(options.encryptionPassword);
+    if (!options.keyboardLayout.empty())
+        map["keyboardLayout"] = dbus::Variant(options.keyboardLayout);
     if (!options.partitioning.empty())
         map["partitioning"] = dbus::Variant(options.partitioning);
     return map;
@@ -56,17 +61,19 @@ std::optional<Options> optionsFromMap(const dbus::VariantMap& map)
             return std::nullopt;
         *value = *text;
     }
-    if (const auto found = map.find("language"); found != map.end()) {
-        const std::optional<std::string> language = found->second.get<std::string>();
-        if (!language)
+    for (auto [key, value] : std::initializer_list<std::pair<const char*, std::string*>> {
+                 {"language", &options.language},
+                 {"picture", &options.picture},
+                 {"encryptionPassword", &options.encryptionPassword},
+                 {"keyboardLayout", &options.keyboardLayout},
+         }) {
+        const auto found = map.find(key);
+        if (found == map.end())
+            continue;
+        const std::optional<std::string> text = found->second.get<std::string>();
+        if (!text)
             return std::nullopt;
-        options.language = *language;
-    }
-    if (const auto found = map.find("picture"); found != map.end()) {
-        const std::optional<std::string> picture = found->second.get<std::string>();
-        if (!picture)
-            return std::nullopt;
-        options.picture = *picture;
+        *value = *text;
     }
     if (const auto found = map.find("partitioning"); found != map.end()) {
         const std::optional<dbus::VariantMap> partitioning = found->second.get<dbus::VariantMap>();
@@ -105,6 +112,22 @@ bool isValidPictureName(std::string_view name)
 {
     return !name.empty() && name.size() <= 255 && name.front() != '.' && name.find('/') == std::string_view::npos
             && name.find('\0') == std::string_view::npos;
+}
+
+bool isValidEncryptionPassword(std::string_view password)
+{
+    if (password.size() < kMinimumEncryptionPassword || password.size() > kMaximumEncryptionPassword)
+        return false;
+    return std::all_of(password.begin(), password.end(), [](char c) { return c >= ' ' && c <= '~'; });
+}
+
+bool isValidKeyboardLayout(std::string_view layout)
+{
+    if (layout.empty() || layout.size() > 64 || layout.front() == '-')
+        return false;
+    return std::all_of(layout.begin(), layout.end(), [](char c) {
+        return isLowerAlnum(strings::toAsciiLower(c)) || c == '-' || c == '_';
+    });
 }
 
 bool isValidLocale(const std::string& locale, const std::string& supported)

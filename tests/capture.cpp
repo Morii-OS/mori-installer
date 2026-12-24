@@ -7,6 +7,7 @@
 // language; the exit status is 2 when one does not.
 #include "backend.h"
 #include "components.h"
+#include "encryptionpage.h"
 #include "installerwindow.h"
 #include "pages.h"
 #include "partitionpage.h"
@@ -163,6 +164,10 @@ int main(int argc, char** argv)
     save("2-disk-none");
     window.diskPage()->setDisks({{"/dev/nvme0n1", "YMTC PC005 512GB", 512110190592, false}});
 
+    window.showStep(InstallerWindow::Step::Encryption);
+    save("3-encryption-off");
+    window.encryptionPage()->setEncrypted(true);
+    save("3-encryption-on");
     window.showStep(InstallerWindow::Step::Account);
     save("3-account-empty");
     window.showStep(InstallerWindow::Step::TimeZone);
@@ -182,6 +187,10 @@ int main(int argc, char** argv)
     window.summaryPage()->setSummary(options, *window.diskPage()->selectedDisk(), singapore, nullptr);
     window.showStep(InstallerWindow::Step::Summary);
     save("5-summary");
+    installer::Options encrypted = options;
+    encrypted.encryptionPassword = "correct horse";
+    window.summaryPage()->setSummary(encrypted, *window.diskPage()->selectedDisk(), singapore, nullptr);
+    save("5-summary-encrypted");
 
     // A disk shared with Windows: its EFI system partition kept, the free
     // space for the system and swap.
@@ -290,6 +299,13 @@ int main(int argc, char** argv)
                   {tr("A user name starts with a lower-case letter and uses only a–z, 0–9, “-” and “_”."),
                    format(tr("“{name}” is taken by the system. Choose another user name."), {{"name", "messagebus"}}),
                    tr("A computer name uses only letters, digits and hyphens, and does not start or end with a hyphen."),
+                   tr("The passwords do not match.")},
+                  12, kContentWidth, 2);
+    // Under the encryption form, two lines kept for them.
+    checkMessages("3-encryption-message",
+                  {tr("Use only the letters A–Z, digits and common symbols: other characters cannot be typed when the "
+                      "computer starts."),
+                   format(tr("The password needs at least {count} characters."), {{"count", "8"}}),
                    tr("The passwords do not match.")},
                   12, kContentWidth, 2);
     // Under the partition table, one line kept for them.

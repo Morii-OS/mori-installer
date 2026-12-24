@@ -124,7 +124,6 @@ protected:
     void layoutContent() override;
 
 private:
-    class Form;
     class PictureGrid;
 
     struct Field
@@ -134,7 +133,6 @@ private:
     };
 
     Field addField(const std::string& caption);
-    cutefish::ui::TextField* addTextField();
     void choosePicture();
     std::string problem() const;
     void changed();
@@ -143,7 +141,7 @@ private:
     AccountPicture* m_picture = nullptr;
     std::unique_ptr<cutefish::ui::DropDownPopup> m_picker;
     PictureGrid* m_grid = nullptr;
-    Form* m_card;
+    FormCard* m_card;
     Field m_fullName;
     Field m_userName;
     Field m_hostName;

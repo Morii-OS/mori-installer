@@ -127,7 +127,7 @@ PartitionPlan::PartitionPlan(DiskLayout layout)
     sort();
 }
 
-PartitionPlan PartitionPlan::eraseDisk(DiskLayout layout, bool uefi)
+PartitionPlan PartitionPlan::eraseDisk(DiskLayout layout, bool uefi, bool encrypted)
 {
     PartitionPlan plan(std::move(layout));
     plan.clearTable();
@@ -136,6 +136,8 @@ PartitionPlan PartitionPlan::eraseDisk(DiskLayout layout, bool uefi)
         plan.add(start, kEspSize, "/boot/efi", "vfat");
     else
         plan.add(start, kMiB, kMountBiosBoot, {});
+    if (encrypted)
+        plan.add(plan.freeRegions().back().start, kBootSize, "/boot", "ext4");
     const Region rest = plan.freeRegions().back();
     plan.add(rest.start, rest.size, "/", "ext4");
     return plan;
