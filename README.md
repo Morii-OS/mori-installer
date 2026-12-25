@@ -1,8 +1,6 @@
-# Cutefish Installer
+# Mori Installer
 
-Installs Cutefish from the live system onto a disk. It opens full screen when
-the live session starts, with the choice to try the system first; "Install
-Cutefish" in the launcher brings it back.
+The installer of the Mori desktop: it opens full screen when a live session starts, with the choice to try the system first, and it partitions, optionally encrypts with LUKS2, copies the live system onto a disk, creates the first user and installs the boot loader. The work is done as root by `cutefish-installer-service`, a D-Bus activated system service that only runs from a live medium.
 
 The installer erases the chosen disk, encrypts it if asked to, copies the live image onto it, creates
 the first user and installs the boot loader. The work is done as root by
@@ -40,3 +38,25 @@ ctest --output-on-failure
 ## License
 
 BSD-3-Clause; see [LICENSE](LICENSE).
+
+## Part of Mori OS
+
+Mori OS is a personal Linux distribution for people at home on a Mac. Its desktop
+is derived from the [Cutefish](https://github.com/cutefishos) desktop, and this
+repository is Mori's copy of
+[`cutefishos/installer`](https://github.com/cutefishos/installer).
+
+**Naming.** The service name, the D-Bus interface and the `.desktop` file identifiers are kept; the strings the installer shows about itself are Mori's.
+
+**Provenance.** No commit was rewritten and no licence header was changed during
+the migration, so `git log` and `git blame` in this repository still name the
+original authors. The licence terms of each component and the record of what Mori
+is built on live in
+[`mori-os`](https://github.com/Morii-OS/mori-os) — see
+[docs/architecture.md](https://github.com/Morii-OS/mori-os/blob/main/docs/architecture.md)
+for how the pieces fit.
+
+**Build.** This repository is compiled and tested by Mori's own continuous
+integration, the reusable workflows in
+[`Morii-OS/.github`](https://github.com/Morii-OS/.github), against Mori sources on
+every push and pull request.
