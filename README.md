@@ -44,7 +44,7 @@ BSD-3-Clause; see [LICENSE](LICENSE).
 Mori OS is a personal Linux distribution for people at home on a Mac. Its desktop
 is derived from the [Cutefish](https://github.com/cutefishos) desktop, and this
 repository is Mori's copy of
-[`cutefishos/installer`](https://github.com/cutefishos/installer).
+[`cutefishos/cutefish-installer`](https://github.com/cutefishos/cutefish-installer).
 
 **Naming.** The service name, the D-Bus interface and the `.desktop` file identifiers are kept; the strings the installer shows about itself are Mori's.
 
