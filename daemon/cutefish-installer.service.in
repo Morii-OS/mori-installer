@@ -1,5 +1,5 @@
 [Unit]
-Description=Cutefish installer
+Description=Mori OS installer
 ConditionPathExists=/run/live/medium
 
 [Service]
