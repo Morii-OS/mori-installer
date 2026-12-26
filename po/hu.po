@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-installer\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Report-Msgid-Bugs-To: https://github.com/Morii-OS/mori-installer/issues\n"
 "POT-Creation-Date: 2026-12-24 18:51+0800\n"
 "PO-Revision-Date: 2026-11-14 10:00+0800\n"
 "Last-Translator: \n"
@@ -148,8 +148,8 @@ msgstr "Ezt a jelszót a számítógép minden indulásakor meg kell adnia. Ha e
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "Cutefish telepítése"
+msgid "Install Mori OS"
+msgstr "Mori OS telepítése"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -160,8 +160,8 @@ msgid "Back"
 msgstr "Vissza"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "A Cutefish kipróbálása"
+msgid "Try Mori OS"
+msgstr "A Mori OS kipróbálása"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -202,20 +202,20 @@ msgid "The installer and the installed system use this language."
 msgstr "A telepítő és a telepített rendszer is ezt a nyelvet használja."
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "Üdvözli a Cutefish"
+msgid "Welcome to Mori OS"
+msgstr "Üdvözli a Mori OS"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "Próbálja ki a Cutefish rendszert a számítógép módosítása nélkül, vagy telepítse most."
+msgid "Try Mori OS without changing your computer, or install it now."
+msgstr "Próbálja ki a Mori OS rendszert a számítógép módosítása nélkül, vagy telepítse most."
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "Válasszon egy lemezt"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "A Cutefish a teljes lemezt használja. Minden rajta lévő adat törlődik."
+msgid "Mori OS uses the whole disk. Everything on it will be erased."
+msgstr "A Mori OS a teljes lemezt használja. Minden rajta lévő adat törlődik."
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -325,8 +325,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "Minden adat törlődik a következő partíciókról: {partitions}. Ez nem vonható vissza."
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "A Cutefish telepítése"
+msgid "Installing Mori OS"
+msgstr "A Mori OS telepítése"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -353,12 +353,12 @@ msgid "Finishing…"
 msgstr "Befejezés…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "A Cutefish telepítve lett"
+msgid "Mori OS Is Installed"
+msgstr "A Mori OS telepítve lett"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "Indítsa újra a számítógépet, és távolítsa el a telepítő adathordozót a Cutefish használatának megkezdéséhez."
+msgid "Restart the computer and remove the installation medium to start using Mori OS."
+msgstr "Indítsa újra a számítógépet, és távolítsa el a telepítő adathordozót a Mori OS használatának megkezdéséhez."
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -366,8 +366,8 @@ msgstr "A telepítés sikertelen"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "A Cutefish telepítése nem sikerült. A részletek itt találhatók: {path}."
+msgid "Mori OS could not be installed. The details are in {path}."
+msgstr "A Mori OS telepítése nem sikerült. A részletek itt találhatók: {path}."
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -478,8 +478,8 @@ msgstr "Létrehoz egy új partíciós táblát?"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "A Cutefish telepítésekor minden partíció törlődik a következő lemezről: {disk}."
+msgid "Every partition on {disk} will be deleted when Mori OS is installed."
+msgstr "A Mori OS telepítésekor minden partíció törlődik a következő lemezről: {disk}."
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -490,8 +490,8 @@ msgid "New Partition"
 msgstr "Új partíció"
 
 #: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "A Cutefish telepítése erre a számítógépre"
+msgid "Install Mori OS on this computer"
+msgstr "A Mori OS telepítése erre a számítógépre"
 
 #: data/cutefish-installer.desktop
 msgid "Installer;Install;Setup;Disk;"

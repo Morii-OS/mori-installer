@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-installer\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Report-Msgid-Bugs-To: https://github.com/Morii-OS/mori-installer/issues\n"
 "POT-Creation-Date: 2026-12-24 18:51+0800\n"
 "PO-Revision-Date: 2026-11-14 10:00+0800\n"
 "Last-Translator: \n"
@@ -148,8 +148,8 @@ msgstr "Anda menaip kata laluan ini setiap kali komputer dimulakan. Jika anda lu
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "Pasang Cutefish"
+msgid "Install Mori OS"
+msgstr "Pasang Mori OS"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -160,8 +160,8 @@ msgid "Back"
 msgstr "Kembali"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "Cuba Cutefish"
+msgid "Try Mori OS"
+msgstr "Cuba Mori OS"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -202,20 +202,20 @@ msgid "The installer and the installed system use this language."
 msgstr "Pemasang dan sistem yang dipasang menggunakan bahasa ini."
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "Selamat Datang ke Cutefish"
+msgid "Welcome to Mori OS"
+msgstr "Selamat Datang ke Mori OS"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "Cuba Cutefish tanpa mengubah komputer anda, atau pasangkannya sekarang."
+msgid "Try Mori OS without changing your computer, or install it now."
+msgstr "Cuba Mori OS tanpa mengubah komputer anda, atau pasangkannya sekarang."
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "Pilih Cakera"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "Cutefish menggunakan seluruh cakera. Semua kandungannya akan dipadam."
+msgid "Mori OS uses the whole disk. Everything on it will be erased."
+msgstr "Mori OS menggunakan seluruh cakera. Semua kandungannya akan dipadam."
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -325,8 +325,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "Semua kandungan pada {partitions} akan dipadam. Tindakan ini tidak boleh dibuat asal."
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "Memasang Cutefish"
+msgid "Installing Mori OS"
+msgstr "Memasang Mori OS"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -353,12 +353,12 @@ msgid "Finishing…"
 msgstr "Menyelesaikan…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "Cutefish Telah Dipasang"
+msgid "Mori OS Is Installed"
+msgstr "Mori OS Telah Dipasang"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "Mulakan semula komputer dan keluarkan media pemasangan untuk mula menggunakan Cutefish."
+msgid "Restart the computer and remove the installation medium to start using Mori OS."
+msgstr "Mulakan semula komputer dan keluarkan media pemasangan untuk mula menggunakan Mori OS."
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -366,8 +366,8 @@ msgstr "Pemasangan Gagal"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "Cutefish tidak dapat dipasang. Butirannya ada dalam {path}."
+msgid "Mori OS could not be installed. The details are in {path}."
+msgstr "Mori OS tidak dapat dipasang. Butirannya ada dalam {path}."
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -478,8 +478,8 @@ msgstr "Cipta jadual partisyen baharu?"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "Setiap partisyen pada {disk} akan dipadam apabila Cutefish dipasang."
+msgid "Every partition on {disk} will be deleted when Mori OS is installed."
+msgstr "Setiap partisyen pada {disk} akan dipadam apabila Mori OS dipasang."
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -490,8 +490,8 @@ msgid "New Partition"
 msgstr "Partisyen Baharu"
 
 #: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "Pasang Cutefish pada komputer ini"
+msgid "Install Mori OS on this computer"
+msgstr "Pasang Mori OS pada komputer ini"
 
 #: data/cutefish-installer.desktop
 msgid "Installer;Install;Setup;Disk;"

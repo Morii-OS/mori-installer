@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-installer\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Report-Msgid-Bugs-To: https://github.com/Morii-OS/mori-installer/issues\n"
 "POT-Creation-Date: 2026-12-24 18:51+0800\n"
 "PO-Revision-Date: 2026-12-06 18:15+0200\n"
 "Last-Translator: \n"
@@ -149,8 +149,8 @@ msgstr "تُدخل كلمة المرور هذه في كل مرة يبدأ فيه
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "تثبيت Cutefish"
+msgid "Install Mori OS"
+msgstr "تثبيت Mori OS"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -161,8 +161,8 @@ msgid "Back"
 msgstr "السابق"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "تجربة Cutefish"
+msgid "Try Mori OS"
+msgstr "تجربة Mori OS"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -203,20 +203,20 @@ msgid "The installer and the installed system use this language."
 msgstr "يستخدم المثبّت والنظام المثبّت هذه اللغة."
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "مرحبًا بك في Cutefish"
+msgid "Welcome to Mori OS"
+msgstr "مرحبًا بك في Mori OS"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "جرّب Cutefish دون تغيير حاسوبك، أو ثبّته الآن."
+msgid "Try Mori OS without changing your computer, or install it now."
+msgstr "جرّب Mori OS دون تغيير حاسوبك، أو ثبّته الآن."
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "اختر قرصًا"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "يستخدم Cutefish القرص بأكمله. سيتم مسح كل ما عليه."
+msgid "Mori OS uses the whole disk. Everything on it will be erased."
+msgstr "يستخدم Mori OS القرص بأكمله. سيتم مسح كل ما عليه."
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -326,8 +326,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "سيتم مسح كل شيء على {partitions}. لا يمكن التراجع عن هذا الإجراء."
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "جارٍ تثبيت Cutefish"
+msgid "Installing Mori OS"
+msgstr "جارٍ تثبيت Mori OS"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -354,12 +354,12 @@ msgid "Finishing…"
 msgstr "جارٍ الإنهاء…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "تم تثبيت Cutefish"
+msgid "Mori OS Is Installed"
+msgstr "تم تثبيت Mori OS"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "أعد تشغيل الحاسوب وأزل وسيط التثبيت لبدء استخدام Cutefish."
+msgid "Restart the computer and remove the installation medium to start using Mori OS."
+msgstr "أعد تشغيل الحاسوب وأزل وسيط التثبيت لبدء استخدام Mori OS."
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -367,8 +367,8 @@ msgstr "فشل التثبيت"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "تعذر تثبيت Cutefish. التفاصيل موجودة في {path}."
+msgid "Mori OS could not be installed. The details are in {path}."
+msgstr "تعذر تثبيت Mori OS. التفاصيل موجودة في {path}."
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -479,8 +479,8 @@ msgstr "إنشاء جدول أقسام جديد؟"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "سيتم حذف كل قسم على {disk} عند تثبيت Cutefish."
+msgid "Every partition on {disk} will be deleted when Mori OS is installed."
+msgstr "سيتم حذف كل قسم على {disk} عند تثبيت Mori OS."
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -491,8 +491,8 @@ msgid "New Partition"
 msgstr "قسم جديد"
 
 #: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "تثبيت Cutefish على هذا الحاسوب"
+msgid "Install Mori OS on this computer"
+msgstr "تثبيت Mori OS على هذا الحاسوب"
 
 #: data/cutefish-installer.desktop
 msgid "Installer;Install;Setup;Disk;"

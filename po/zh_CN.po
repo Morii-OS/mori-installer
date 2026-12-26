@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-installer\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Report-Msgid-Bugs-To: https://github.com/Morii-OS/mori-installer/issues\n"
 "POT-Creation-Date: 2026-12-24 18:51+0800\n"
 "PO-Revision-Date: 2026-11-13 17:29+0800\n"
 "Last-Translator: \n"
@@ -148,8 +148,8 @@ msgstr "每次启动电脑时都需要输入此密码。如果忘记密码，您
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "安装 Cutefish"
+msgid "Install Mori OS"
+msgstr "安装 Mori OS"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -160,8 +160,8 @@ msgid "Back"
 msgstr "返回"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "试用 Cutefish"
+msgid "Try Mori OS"
+msgstr "试用 Mori OS"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -202,20 +202,20 @@ msgid "The installer and the installed system use this language."
 msgstr "安装程序和安装后的系统将使用此语言。"
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "欢迎使用 Cutefish"
+msgid "Welcome to Mori OS"
+msgstr "欢迎使用 Mori OS"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "试用 Cutefish 而不改动你的电脑，或者现在就安装。"
+msgid "Try Mori OS without changing your computer, or install it now."
+msgstr "试用 Mori OS 而不改动你的电脑，或者现在就安装。"
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "选择磁盘"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "Cutefish 将使用整个磁盘。磁盘上的所有内容都将被擦除。"
+msgid "Mori OS uses the whole disk. Everything on it will be erased."
+msgstr "Mori OS 将使用整个磁盘。磁盘上的所有内容都将被擦除。"
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -325,8 +325,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "{partitions} 上的所有内容都将被擦除。此操作无法撤销。"
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "正在安装 Cutefish"
+msgid "Installing Mori OS"
+msgstr "正在安装 Mori OS"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -353,12 +353,12 @@ msgid "Finishing…"
 msgstr "正在完成…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "Cutefish 已安装"
+msgid "Mori OS Is Installed"
+msgstr "Mori OS 已安装"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "请重新启动电脑并移除安装介质，即可开始使用 Cutefish。"
+msgid "Restart the computer and remove the installation medium to start using Mori OS."
+msgstr "请重新启动电脑并移除安装介质，即可开始使用 Mori OS。"
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -366,8 +366,8 @@ msgstr "安装失败"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "无法安装 Cutefish。详细信息位于 {path}。"
+msgid "Mori OS could not be installed. The details are in {path}."
+msgstr "无法安装 Mori OS。详细信息位于 {path}。"
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -478,8 +478,8 @@ msgstr "要新建分区表吗？"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "安装 Cutefish 时，{disk} 上的所有分区都将被删除。"
+msgid "Every partition on {disk} will be deleted when Mori OS is installed."
+msgstr "安装 Mori OS 时，{disk} 上的所有分区都将被删除。"
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -490,8 +490,8 @@ msgid "New Partition"
 msgstr "新建分区"
 
 #: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "在这台电脑上安装 Cutefish"
+msgid "Install Mori OS on this computer"
+msgstr "在这台电脑上安装 Mori OS"
 
 #: data/cutefish-installer.desktop
 msgid "Installer;Install;Setup;Disk;"

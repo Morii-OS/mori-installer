@@ -3,7 +3,7 @@
  "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
-  <vendor>Cutefish</vendor>
+  <vendor>Mori OS</vendor>
   <vendor_url>https://github.com/cutefishos/cutefish-installer</vendor_url>
 
   <action id="org.cutefish.installer.install">
