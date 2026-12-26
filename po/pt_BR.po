@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-installer\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Report-Msgid-Bugs-To: https://github.com/Morii-OS/mori-installer/issues\n"
 "POT-Creation-Date: 2026-12-24 18:51+0800\n"
 "PO-Revision-Date: 2026-11-13 12:00+0800\n"
 "Last-Translator: \n"
@@ -148,8 +148,8 @@ msgstr "Você digita esta senha sempre que o computador inicia. Se esquecê-la, 
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "Instalar o Cutefish"
+msgid "Install Mori OS"
+msgstr "Instalar o Mori OS"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -160,8 +160,8 @@ msgid "Back"
 msgstr "Voltar"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "Experimentar o Cutefish"
+msgid "Try Mori OS"
+msgstr "Experimentar o Mori OS"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -202,20 +202,20 @@ msgid "The installer and the installed system use this language."
 msgstr "O instalador e o sistema instalado usam este idioma."
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "Bem-vindo ao Cutefish"
+msgid "Welcome to Mori OS"
+msgstr "Bem-vindo ao Mori OS"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "Experimente o Cutefish sem alterar seu computador ou instale-o agora."
+msgid "Try Mori OS without changing your computer, or install it now."
+msgstr "Experimente o Mori OS sem alterar seu computador ou instale-o agora."
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "Escolha um disco"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "O Cutefish usa o disco inteiro. Tudo o que estiver nele será apagado."
+msgid "Mori OS uses the whole disk. Everything on it will be erased."
+msgstr "O Mori OS usa o disco inteiro. Tudo o que estiver nele será apagado."
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -325,8 +325,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "Tudo o que estiver em {partitions} será apagado. Não é possível desfazer esta ação."
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "Instalando o Cutefish"
+msgid "Installing Mori OS"
+msgstr "Instalando o Mori OS"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -353,12 +353,12 @@ msgid "Finishing…"
 msgstr "Finalizando…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "O Cutefish está instalado"
+msgid "Mori OS Is Installed"
+msgstr "O Mori OS está instalado"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "Reinicie o computador e remova a mídia de instalação para começar a usar o Cutefish."
+msgid "Restart the computer and remove the installation medium to start using Mori OS."
+msgstr "Reinicie o computador e remova a mídia de instalação para começar a usar o Mori OS."
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -366,8 +366,8 @@ msgstr "A instalação falhou"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "Não foi possível instalar o Cutefish. Os detalhes estão em {path}."
+msgid "Mori OS could not be installed. The details are in {path}."
+msgstr "Não foi possível instalar o Mori OS. Os detalhes estão em {path}."
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -478,8 +478,8 @@ msgstr "Criar uma nova tabela de partições?"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "Todas as partições de {disk} serão excluídas quando o Cutefish for instalado."
+msgid "Every partition on {disk} will be deleted when Mori OS is installed."
+msgstr "Todas as partições de {disk} serão excluídas quando o Mori OS for instalado."
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -490,8 +490,8 @@ msgid "New Partition"
 msgstr "Nova partição"
 
 #: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "Instale o Cutefish neste computador"
+msgid "Install Mori OS on this computer"
+msgstr "Instale o Mori OS neste computador"
 
 #: data/cutefish-installer.desktop
 msgid "Installer;Install;Setup;Disk;"

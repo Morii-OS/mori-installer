@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-installer\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Report-Msgid-Bugs-To: https://github.com/Morii-OS/mori-installer/issues\n"
 "POT-Creation-Date: 2026-12-24 18:51+0800\n"
 "PO-Revision-Date: 2026-11-14 10:00+0800\n"
 "Last-Translator: \n"
@@ -148,8 +148,8 @@ msgstr "Toto heslo zadáváte při každém spuštění počítače. Pokud ho za
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "Instalovat Cutefish"
+msgid "Install Mori OS"
+msgstr "Instalovat Mori OS"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -160,8 +160,8 @@ msgid "Back"
 msgstr "Zpět"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "Vyzkoušet Cutefish"
+msgid "Try Mori OS"
+msgstr "Vyzkoušet Mori OS"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -202,20 +202,20 @@ msgid "The installer and the installed system use this language."
 msgstr "Tento jazyk bude používat instalátor i nainstalovaný systém."
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "Vítá vás Cutefish"
+msgid "Welcome to Mori OS"
+msgstr "Vítá vás Mori OS"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "Vyzkoušejte Cutefish bez změn v počítači, nebo ho nainstalujte hned."
+msgid "Try Mori OS without changing your computer, or install it now."
+msgstr "Vyzkoušejte Mori OS bez změn v počítači, nebo ho nainstalujte hned."
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "Zvolte disk"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "Cutefish použije celý disk. Vše na něm bude smazáno."
+msgid "Mori OS uses the whole disk. Everything on it will be erased."
+msgstr "Mori OS použije celý disk. Vše na něm bude smazáno."
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -325,8 +325,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "Vše na {partitions} bude smazáno. Tuto akci nelze vrátit."
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "Instalace Cutefish"
+msgid "Installing Mori OS"
+msgstr "Instalace Mori OS"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -353,12 +353,12 @@ msgid "Finishing…"
 msgstr "Dokončování…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "Cutefish je nainstalován"
+msgid "Mori OS Is Installed"
+msgstr "Mori OS je nainstalován"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "Restartujte počítač a vyjměte instalační médium, abyste mohli začít používat Cutefish."
+msgid "Restart the computer and remove the installation medium to start using Mori OS."
+msgstr "Restartujte počítač a vyjměte instalační médium, abyste mohli začít používat Mori OS."
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -366,8 +366,8 @@ msgstr "Instalace selhala"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "Cutefish nelze nainstalovat. Podrobnosti najdete v {path}."
+msgid "Mori OS could not be installed. The details are in {path}."
+msgstr "Mori OS nelze nainstalovat. Podrobnosti najdete v {path}."
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -478,8 +478,8 @@ msgstr "Vytvořit novou tabulku oddílů?"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "Při instalaci Cutefish budou všechny oddíly na disku {disk} odstraněny."
+msgid "Every partition on {disk} will be deleted when Mori OS is installed."
+msgstr "Při instalaci Mori OS budou všechny oddíly na disku {disk} odstraněny."
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -490,8 +490,8 @@ msgid "New Partition"
 msgstr "Nový oddíl"
 
 #: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "Nainstalovat Cutefish do tohoto počítače"
+msgid "Install Mori OS on this computer"
+msgstr "Nainstalovat Mori OS do tohoto počítače"
 
 #: data/cutefish-installer.desktop
 msgid "Installer;Install;Setup;Disk;"
