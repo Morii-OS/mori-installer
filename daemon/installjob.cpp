@@ -237,7 +237,7 @@ bool InstallJob::partition()
             continue;
         const std::string name = plan.table() != "gpt"           ? std::string()
                 : partition.mountPoint == "/boot/efi"            ? "EFI"
-                : partition.mountPoint == "/"                    ? "Cutefish"
+                : partition.mountPoint == "/"                    ? "Mori"
                 : partition.mountPoint == installer::kMountBiosBoot ? "BIOS"
                                                                  : std::string();
         const std::string line = plan::newPartition(partition.start / sector, partition.size / sector,
@@ -277,7 +277,12 @@ bool InstallJob::partition()
             continue;
         if (target.mountPoint == "/" && !m_options.encryptionPassword.empty() && !encrypt(target))
             return false;
-        const std::string label = target.mountPoint == "/" ? "Cutefish" : target.mountPoint == "/boot/efi" ? "EFI" : "";
+        // The name a person sees in their file manager and in blkid output for the
+        // installation they made. Nothing in the installer reads it back - fstab is written
+        // with UUID=, and the partition scan matches on mount points and file systems, not on
+        // a label - so this is a label for a human and it should read as the system they
+        // installed rather than as the project it derives from.
+        const std::string label = target.mountPoint == "/" ? "Mori" : target.mountPoint == "/boot/efi" ? "EFI" : "";
         std::vector<std::string> command = mkfsCommand(target.fsType, label);
         command.push_back(target.device);
         if (!exec(command))

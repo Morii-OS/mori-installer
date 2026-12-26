@@ -185,8 +185,8 @@ WelcomePage::WelcomePage()
     : Page(Kind::Hero)
 {
     setIcon(std::make_unique<Picture>(dataPath("logo.svg")), kLogoWidth, kLogoHeight);
-    setTitle(tr("Welcome to Cutefish"));
-    setSubtitle(tr("Try Cutefish without changing your computer, or install it now."));
+    setTitle(tr("Welcome to Mori"));
+    setSubtitle(tr("Try Mori without changing your computer, or install it now."));
 }
 
 // A disk as a plate to choose: its icon over its name and its size.
@@ -300,7 +300,7 @@ DiskPage::DiskPage()
 {
     setThemeIcon("drive-harddisk");
     setTitle(tr("Choose a Disk"));
-    setSubtitle(tr("Cutefish uses the whole disk. Everything on it will be erased."));
+    setSubtitle(tr("Mori uses the whole disk. Everything on it will be erased."));
     m_row = content()->addChild<View>();
     m_card = content()->addChild<Card>();
     m_list = addChoiceList(m_card, ChoiceRow::kTallHeight);
@@ -900,7 +900,7 @@ ProgressPage::ProgressPage()
     : Page(Kind::Hero)
 {
     setIcon(std::make_unique<Picture>(dataPath("logo.svg")), kLogoWidth, kLogoHeight);
-    setTitle(tr("Installing Cutefish"));
+    setTitle(tr("Installing Mori"));
     m_bar = content()->addChild<ProgressBar>();
     m_stageText = addLabel(content(), {}, 13);
     m_stageText->setTextAlignment(Label::TextAlignment::Center);
@@ -976,8 +976,8 @@ void ResultPage::setBadge(const char* glyph, Color color)
 void ResultPage::setSucceeded()
 {
     setBadge("check", accent::green);
-    setTitle(tr("Cutefish Is Installed"));
-    setSubtitle(tr("Restart the computer and remove the installation medium to start using Cutefish."));
+    setTitle(tr("Mori Is Installed"));
+    setSubtitle(tr("Restart the computer and remove the installation medium to start using Mori."));
     m_error->setText({});
     requestLayout();
 }
@@ -986,7 +986,7 @@ void ResultPage::setFailed(const std::string& error)
 {
     setBadge("close", accent::red);
     setTitle(tr("The Installation Failed"));
-    setSubtitle(format(tr("Cutefish could not be installed. The details are in {path}."),
+    setSubtitle(format(tr("Mori could not be installed. The details are in {path}."),
                        {{"path", "/var/log/cutefish-installer.log"}}));
     m_error->setText(error);
     requestLayout();
