@@ -6,6 +6,7 @@
 // and prints each text that does not fit its place, for a run in another
 // language; the exit status is 2 when one does not.
 #include "backend.h"
+#include "authorization.h"
 #include "components.h"
 #include "encryptionpage.h"
 #include "installerwindow.h"
@@ -184,12 +185,30 @@ int main(int argc, char** argv)
     window.accountPage()->fill(typed);
     options.picture = typed.picture;
     const TimeZone singapore {"Asia/Singapore", "Singapore", "Singapore", "UTC+08:00"};
-    window.summaryPage()->setSummary(options, *window.diskPage()->selectedDisk(), singapore, nullptr);
+    // The summary page shows the service's sentence for what is lost and a box
+    // agreeing to it, so a capture has to say what the service would: the
+    // Destruction the daemon builds from the same choices, in its own words.
+    const DiskInfo* chosen = window.diskPage()->selectedDisk();
+    const auto showSummary = [&](const installer::Options& o, const DiskInfo& disk, const TimeZone& zone,
+                                const installer::PartitionPlan* plan) {
+        installer::Destruction destruction;
+        destruction.disk = o.disk;
+        destruction.diskSize = disk.size;
+        destruction.wholeDisk = !plan || plan->hasNewTable();
+        destruction.partitions = plan ? plan->erasedPartitions() : std::vector<std::string> {};
+        destruction.encrypted = !o.encryptionPassword.empty();
+        window.summaryPage()->setSummary(o, disk, zone, plan);
+        window.summaryPage()->setWords(destruction.warning(), destruction.destroysData());
+    };
+    showSummary(options, *chosen, singapore, nullptr);
     window.showStep(InstallerWindow::Step::Summary);
     save("5-summary");
+    // And agreed to, which is the state the button becomes usable in.
+    window.summaryPage()->setAgreed(true);
+    save("5-summary-agreed");
     installer::Options encrypted = options;
     encrypted.encryptionPassword = "correct horse";
-    window.summaryPage()->setSummary(encrypted, *window.diskPage()->selectedDisk(), singapore, nullptr);
+    showSummary(encrypted, *chosen, singapore, nullptr);
     save("5-summary-encrypted");
 
     // A disk shared with Windows: its EFI system partition kept, the free
@@ -246,7 +265,7 @@ int main(int argc, char** argv)
         if (partitions->entries()[i].partition >= 0)
             checkWindow("3-dialog-planned-" + std::to_string(i), *partitions->openEditDialogForCapture());
     }
-    window.summaryPage()->setSummary(options, *window.diskPage()->selectedDisk(), singapore, &partitions->plan());
+    showSummary(options, *chosen, singapore, &partitions->plan());
     window.showStep(InstallerWindow::Step::Summary);
     save("5-summary-manual");
 
@@ -257,9 +276,9 @@ int main(int argc, char** argv)
     installer::Options longOptions {"/dev/nvme0n1", "Maximilian Alexander Ferdinand von Habsburg", "maximilian",
                                     "secret", std::string(60, 'm') + "-pc", "America/Port_of_Spain"};
     longOptions.picture = options.picture;
-    window.summaryPage()->setSummary(longOptions, longDisk, longZone, nullptr);
+    showSummary(longOptions, longDisk, longZone, nullptr);
     save("5-summary-long");
-    window.summaryPage()->setSummary(longOptions, longDisk, longZone, &partitions->plan());
+    showSummary(longOptions, longDisk, longZone, &partitions->plan());
     save("5-summary-long-manual");
 
     window.progressPage()->setProgress(installer::kStageCopy, 0.42);

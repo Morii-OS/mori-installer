@@ -8,6 +8,7 @@
 #include "base/i18n.h"
 #include "base/strings.h"
 #include "ui/cell_layout.h"
+#include "ui/check_box.h"
 #include "ui/color_provider.h"
 #include "ui/drop_down_popup.h"
 #include "ui/icon.h"
@@ -838,6 +839,68 @@ SummaryPage::SummaryPage()
     m_zone->setPicture(std::make_unique<ThemeIcon>("preferences-system-time", SummaryItem::kPictureSize));
     m_zone->setSeparatorVisible(false);
     m_warning = content()->addChild<Callout>();
+    // The box that says the sentence above was read. It is not ticked, and it
+    // is not there at all until the service has said something is lost.
+    m_agree = content()->addChild<CheckBox>(
+            // TRANSLATORS: A box to tick before an installation may erase a disk.
+            tr("I understand that the data on this disk will be erased."));
+    m_agree->setVisible(false);
+    m_agree->onToggled = [this](bool) {
+        if (onAgreementChanged)
+            onAgreementChanged();
+    };
+    setAsking();
+}
+
+void SummaryPage::setAsking()
+{
+    m_asking = true;
+    // TRANSLATORS: Shown while the installer asks the service what an
+    // installation would destroy on the disk.
+    m_words = tr("Looking at the disk…");
+    m_warning->setText(m_words, false);
+    m_agree->setVisible(false);
+    m_agree->setChecked(false);
+    requestLayout();
+}
+
+void SummaryPage::setWords(const std::string& words, bool erases)
+{
+    m_asking = false;
+    m_erases = erases;
+    m_words = words.empty() ? tr("Nothing on the disk is erased.") : words;
+    m_warning->setText(m_words, erases);
+    m_agree->setVisible(erases);
+    // An agreement to a sentence that has since been replaced is no agreement
+    // to the new one, so each fresh answer starts unticked.
+    m_agree->setChecked(false);
+    requestLayout();
+}
+
+bool SummaryPage::agreed() const
+{
+    if (m_asking)
+        return false;
+    return !m_erases || m_agree->isChecked();
+}
+
+void SummaryPage::setAgreed(bool agreed)
+{
+    m_agree->setChecked(agreed);
+    if (onAgreementChanged)
+        onAgreementChanged();
+}
+
+void SummaryPage::setBlocked(const std::string& reason)
+{
+    // Still nothing agreed to: the page cannot show words it was not given, and
+    // it does not fall back to ones it wrote for itself.
+    m_asking = true;
+    m_words = reason;
+    m_warning->setText(m_words, true);
+    m_agree->setVisible(false);
+    m_agree->setChecked(false);
+    requestLayout();
 }
 
 void SummaryPage::setSummary(const installer::Options& options, const DiskInfo& disk, const TimeZone& zone,
@@ -861,23 +924,17 @@ void SummaryPage::setSummary(const installer::Options& options, const DiskInfo& 
     m_zone->setText(zone.country.empty() || zone.country == zone.city ? zone.city : zone.city + ", " + zone.country,
                     zone.offset);
 
+    // Only a guess until the service answers: what the disk holds is its
+    // business, and the sentence under it is too. setWords replaces both.
     m_erases = !plan || plan->hasNewTable() || !plan->erasedPartitions().empty();
-    std::string warning = tr("No existing partition is erased.");
-    if (!plan) {
-        warning = format(tr("Everything on {disk} will be erased. This cannot be undone."), {{"disk", name}});
-    } else if (plan->hasNewTable()) {
-        warning = format(tr("Every partition on {disk} will be deleted. This cannot be undone."), {{"disk", name}});
-    } else if (const std::vector<std::string> erased = plan->erasedPartitions(); !erased.empty()) {
-        warning = format(tr("Everything on {partitions} will be erased. This cannot be undone."),
-                         {{"partitions", strings::join(erased, ", ")}});
-    }
-    m_warning->setText(std::move(warning), m_erases);
     requestLayout();
 }
 
 double SummaryPage::contentHeight() const
 {
     double height = kSummaryGap + m_warning->heightForWidth(kContentWidth);
+    if (m_agree->isVisible())
+        height += kSummaryGap + m_agree->sizeHint().height;
     for (const SummaryItem* item : {m_disk, m_account, m_zone})
         height += item->heightForWidth(kContentWidth);
     return height;
@@ -893,7 +950,10 @@ void SummaryPage::layoutContent()
         cardHeight += itemHeight;
     }
     m_card->setGeometry({0, 0, bounds.width, cardHeight});
-    m_warning->setGeometry({0, cardHeight + kSummaryGap, bounds.width, m_warning->heightForWidth(bounds.width)});
+    const double warningHeight = m_warning->heightForWidth(bounds.width);
+    m_warning->setGeometry({0, cardHeight + kSummaryGap, bounds.width, warningHeight});
+    const double agreeHeight = m_agree->sizeHint().height;
+    m_agree->setGeometry({0, cardHeight + kSummaryGap + warningHeight + kSummaryGap, bounds.width, agreeHeight});
 }
 
 ProgressPage::ProgressPage()
