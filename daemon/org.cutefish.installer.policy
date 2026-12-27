@@ -6,13 +6,20 @@
   <vendor>Cutefish</vendor>
   <vendor_url>https://github.com/cutefishos/cutefish-installer</vendor_url>
 
+  <!-- allow_active is deliberately not "yes". A bare "yes" makes the action a
+       property of sitting at a keyboard: every process in an active session,
+       including one the person at the keyboard never heard of, may then write
+       partition tables. The live image is the one place that has to answer this
+       without a password, and it does so through a named exception in
+       /usr/share/polkit-1/rules.d/60-mori-installer.rules, not from here. -->
   <action id="org.cutefish.installer.install">
     <description>Install the system</description>
-    <message>Authentication is required to install the system</message>
+    <message>Installing erases the data on the disk the system goes on. Authentication is required to do it.</message>
+    <icon_name>drive-harddisk</icon_name>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>no</allow_inactive>
-      <allow_active>yes</allow_active>
+      <allow_active>auth_admin_keep</allow_active>
     </defaults>
   </action>
 </policyconfig>

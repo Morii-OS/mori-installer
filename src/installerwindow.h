@@ -81,6 +81,9 @@ private:
     void otherClicked();
     void languageChosen();
     void fillSummary();
+    // The choices as the service has to see them, for the question about the disk
+    // and for the installation it is asked about.
+    installer::Options collectOptions() const;
     void loadDisks();
     void loadLayout();
     void recordPasswordLayout();
@@ -109,6 +112,7 @@ private:
     std::string m_layoutPassword;
     std::unique_ptr<cutefish::ui::Animation> m_transition;
     Page* m_leaving = nullptr;
+    int m_summaryAsks = 0;
     bool m_succeeded = false;
     std::string m_error;
     cutefish::base::Subscription m_languageChanged;

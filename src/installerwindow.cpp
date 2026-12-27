@@ -147,6 +147,8 @@ void InstallerWindow::buildPages()
     m_account->onChanged = [this] { updateButtons(); };
     m_account->onAccepted = [this] { primaryClicked(); };
     m_timeZone->onSelectionChanged = [this] { updateButtons(); };
+    // The box under the service's sentence decides whether erasing may be ordered.
+    m_summary->onAgreementChanged = [this] { updateButtons(); };
 }
 
 void InstallerWindow::retranslate()
@@ -334,6 +336,9 @@ void InstallerWindow::updateButtons()
     case Step::Summary:
         primary->setText(m_manual ? tr("Install") : tr("Erase Disk and Install"));
         primary->setDestructive(m_summary->erases());
+        // Until the service has said what the disk will cost - and, if anything
+        // is lost, until that has been agreed to - there is no erasure to order.
+        primary->setEnabled(m_summary->agreed());
         break;
     case Step::Progress:
         primary->setVisible(false);
@@ -380,6 +385,13 @@ void InstallerWindow::primaryClicked()
         go(Step::Summary);
         break;
     case Step::Summary:
+        // The button is unusable until the page reports agreement; this is the
+        // same state rather than the widget's flag, so an erasure cannot be
+        // ordered on a page that was never shown the service's words.
+        if (!m_summary->agreed()) {
+            CF_WARNING(kLog) << "cutefish-installer: an installation was ordered without agreement";
+            break;
+        }
         install();
         break;
     case Step::Progress:
@@ -387,8 +399,12 @@ void InstallerWindow::primaryClicked()
     case Step::Result:
         if (m_succeeded)
             restart();
-        else
+        else {
+            // Back to the same choices, and asked again: the disk may have
+            // changed while the installation was failing.
+            fillSummary();
             go(Step::Summary);
+        }
         break;
     }
 }
@@ -457,12 +473,47 @@ void InstallerWindow::loadDisks()
 
 void InstallerWindow::fillSummary()
 {
-    installer::Options options;
-    m_account->fill(options);
-    if (!m_manual)
-        m_encryption->fill(options);
+    const installer::Options options = collectOptions();
     m_summary->setSummary(options, *m_disk->selectedDisk(), *m_timeZone->selectedZone(),
                           m_manual ? &m_partition->plan() : nullptr);
+    // What is about to be lost is the service's sentence, not one written here:
+    // the service is the end that reads the disk. While it has not answered there
+    // is nothing to agree to, which the button under the page shows by staying
+    // unusable.
+    m_summary->setAsking();
+    updateButtons();
+    const int asking = ++m_summaryAsks;
+    m_backend.askAboutErase(options, [this, asking](std::string warning, bool erases, std::string error) {
+        // An answer to a question about a disk, or in a language, that has since
+        // been left behind.
+        if (asking != m_summaryAsks)
+            return;
+        if (!error.empty())
+            m_summary->setBlocked(error);
+        else
+            m_summary->setWords(warning, erases);
+        updateButtons();
+    });
+}
+
+// The choices as the service has to see them. Made here rather than in install()
+// so that the question asked about the disk is about the very installation that
+// is then ordered.
+installer::Options InstallerWindow::collectOptions() const
+{
+    installer::Options options;
+    options.disk = m_disk->selectedDisk()->path;
+    if (m_manual)
+        options.partitioning = m_partition->plan().toMap();
+    else
+        m_encryption->fill(options);
+    m_account->fill(options);
+    options.timeZone = m_timeZone->selectedZone()->id;
+    options.language = m_language->selectedLanguage().locale;
+    // The disk password is typed on the keyboard the live session uses.
+    if (!options.encryptionPassword.empty())
+        options.keyboardLayout = m_passwordLayout;
+    return options;
 }
 
 void InstallerWindow::loadLayout()
@@ -497,18 +548,10 @@ void InstallerWindow::recordPasswordLayout()
 
 void InstallerWindow::install()
 {
-    installer::Options options;
-    options.disk = m_disk->selectedDisk()->path;
-    if (m_manual)
-        options.partitioning = m_partition->plan().toMap();
-    else
-        m_encryption->fill(options);
-    m_account->fill(options);
-    options.timeZone = m_timeZone->selectedZone()->id;
-    options.language = m_language->selectedLanguage().locale;
-    if (!options.encryptionPassword.empty())
-        options.keyboardLayout = m_passwordLayout;
-
+    // Nothing here decides what is erased. The service is asked again what the
+    // disk holds - it is the end that reads it - and the confirmation that
+    // answers is the one the installation carries.
+    const installer::Options options = collectOptions();
     m_progress->setProgress(installer::kStagePrepare, 0);
     go(Step::Progress);
     m_backend.install(options, [this](std::string error) {

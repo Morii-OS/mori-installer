@@ -1,4 +1,6 @@
 add_library(installer-service STATIC
+    authorization.cpp
+    authorization.h
     disks.cpp
     disks.h
     installerservice.cpp
@@ -27,3 +29,4 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.cutefish.Installer.service
         DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/dbus-1/system-services)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/cutefish-installer.service DESTINATION lib/systemd/system)
 install(FILES org.cutefish.installer.policy DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/polkit-1/actions)
+install(FILES 60-mori-installer.rules DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/polkit-1/rules.d)

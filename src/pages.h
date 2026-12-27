@@ -18,6 +18,7 @@
 
 namespace cutefish::ui {
 class BusyIndicator;
+class CheckBox;
 class DropDownPopup;
 class ListView;
 class ProgressBar;
@@ -198,6 +199,29 @@ public:
     // Installing erases data on the disk.
     bool erases() const { return m_erases; }
 
+    // The service's own sentence for what the installation would destroy, and
+    // whether it says anything is destroyed at all. These are the words an
+    // erasure is agreed against, so the page shows them as it is told them and
+    // not ones it wrote itself: while the service has not answered, nothing on
+    // this page is agreed to.
+    void setAsking();
+    void setWords(const std::string& words, bool erases);
+    // The words could not be had: say why, and keep nothing agreed to.
+    void setBlocked(const std::string& reason);
+    // The person has ticked the box saying they were told what is lost - or the
+    // service says nothing is.
+    bool agreed() const;
+    // The service has answered, in words or with a reason it could not.
+    bool asked() const { return !m_asking; }
+    // The sentence under the disk, which is the service's and not one written
+    // here - or the reason it is missing.
+    const std::string& words() const { return m_words; }
+    // Ticking the box from somewhere other than the pointer, with the same effect
+    // on what the page reports as agreed.
+    void setAgreed(bool agreed);
+    // After the box is ticked or unticked, so the button under it can follow.
+    std::function<void()> onAgreementChanged;
+
     double contentHeight() const override;
 
 protected:
@@ -209,7 +233,10 @@ private:
     SummaryItem* m_account;
     SummaryItem* m_zone;
     Callout* m_warning;
+    cutefish::ui::CheckBox* m_agree;
+    std::string m_words;
     bool m_erases = true;
+    bool m_asking = true;
 };
 
 class ProgressPage : public Page
