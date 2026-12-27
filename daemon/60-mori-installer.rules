@@ -1,0 +1,32 @@
+// SPDX-FileCopyrightText: 2026 Mori OS Contributors
+// SPDX-License-Identifier: BSD-3-Clause
+//
+// When an active local session may erase a disk without typing a password.
+//
+// org.cutefish.installer.install is auth_admin_keep in
+// /usr/share/polkit-1/actions/org.cutefish.installer.policy, which is what an
+// installed machine needs: erasing the disk of a computer somebody owns costs an
+// administrator's password.
+//
+// A live image is the one place that cannot ask. There is no administrator
+// password there - the account at the keyboard has none and root is locked - so
+// a prompt could not be answered and the installer could not install. This rule
+// is that single exception, and it is narrow on purpose:
+//
+//   mori.context=live-medium is put in the request by the installer's own
+//   service, which is the process asking polkit and the one that is really
+//   reading the system off the medium. A caller cannot set another process's
+//   polkit details.
+//   subject.local and subject.active are polkit's own words for the session in
+//   front of the screen, so an ssh session, another user's session and a
+//   disconnected session all fall through.
+//
+// Everything that falls through is answered by the policy: an administrator's
+// password, kept for the rest of the session.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.cutefish.installer.install" &&
+        action.lookup("mori.context") == "live-medium" &&
+        subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});
