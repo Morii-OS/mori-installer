@@ -166,7 +166,10 @@ installer::Options validOptions(const std::string& disk)
     options.disk = disk;
     options.fullName = "Test Person";
     options.userName = "moritester";
-    options.password = "correct-horse-battery";
+    // Nothing here is a secret and the value says so: scripts/check-credentials.sh in
+    // mori-os reports a quoted assignment that reads like a credential, and a test suite
+    // that its own project cannot run clean is a suite that gets skipped.
+    options.password = "example-password";
     options.hostName = "mori-test";
     options.timeZone = "America/New_York";
     return options;
